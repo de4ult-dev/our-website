@@ -2,7 +2,12 @@ import pg from "pg";
 import { env } from "../env.js";
 import { migrations } from "./migrations.js";
 
-export let pool: pg.Pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 });
+// DATABASE_URL=memory runs on a throwaway in-memory database, for trying the site
+// on your computer without installing PostgreSQL. Messages are lost on restart.
+export let pool: pg.Pool =
+  env.DATABASE_URL === "memory"
+    ? new ((await import("pg-mem")).newDb().adapters.createPg().Pool)()
+    : new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 });
 
 /** Swap the connection pool (used by tests). */
 export function usePool(p: pg.Pool): void {

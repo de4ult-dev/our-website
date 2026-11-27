@@ -12,33 +12,39 @@ The website of **DEFAULT**, software development and tech solutions. It comes in
 
 ## Run it on your computer
 
-You need **Node.js 22** and a **PostgreSQL** database. You can start a database with Docker:
+You only need **Node.js 22** (https://nodejs.org). No database is needed to try it: by default the backend uses a throwaway in-memory database (`DATABASE_URL=memory`).
 
-```bash
-docker run -d --name ow-db -e POSTGRES_USER=default -e POSTGRES_PASSWORD=change-me -e POSTGRES_DB=our_website -p 5432:5432 postgres:17-alpine
-```
+Open two terminals.
 
-**Backend** (http://localhost:4000)
+**Terminal 1 — backend** (http://localhost:4000)
 
 ```bash
 cd backend
-cp .env.example .env        # set DATABASE_URL and ADMIN_TOKEN
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-The tables are created automatically when the backend starts.
-
-**Frontend** (http://localhost:3000)
+**Terminal 2 — website** (http://localhost:3000)
 
 ```bash
 cd frontend
-cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-**Tests** (they use an in-memory database, so you don't need Postgres):
+Open http://localhost:3000. To see the messages sent through the contact form, open:
+http://localhost:4000/api/contact with the header `Authorization: Bearer local-admin-token-change-me`, or run:
+
+```bash
+curl -H "Authorization: Bearer local-admin-token-change-me" http://localhost:4000/api/contact
+```
+
+On Windows, use `copy .env.example .env` in place of `cp`.
+
+To use a real PostgreSQL database locally, set `DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/DBNAME` in `backend/.env`. The tables are created automatically when the backend starts.
+
+**Tests** (in-memory database, nothing to install):
 
 ```bash
 cd backend && npm test
