@@ -1,5 +1,7 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import ProjectCard from "@/components/ProjectCard";
+import { projects } from "@/content/projects";
 import { ArrowLink, Eyebrow, SectionHead } from "@/components/blocks";
 import { Arrow, CheckRow, Icon, IconBox } from "@/components/icons";
 import { load, type PageProps } from "@/i18n";
@@ -90,22 +92,9 @@ export default async function HomePage({ params }: PageProps) {
       <section className="wrap sec">
         <SectionHead eyebrow={h.workEyebrow} title={h.workTitle} extra={<ArrowLink href={`/${locale}/work`} locale={locale}>{t.common.seeAllWork}</ArrowLink>} />
         <div className="row" style={{ gap: 24 }}>
-          <div className="card plain rv">
-            <div className="shot-box"><div className="shot" style={{ background: "var(--burgundy)", color: "#FFD9A8" }}>[MY COACH SCREENSHOT]</div></div>
-            <div className="tag">{h.coachTag}</div>
-            <h3 className="h3" style={{ fontSize: 22 }}>My Coach</h3>
-            <p className="p sm">{h.coachText}</p>
-            <ArrowLink href={`/${locale}/work/my-coach`} locale={locale}>{t.common.viewCaseStudy}</ArrowLink>
-          </div>
-          <div className="card plain rv">
-            <div className="shot-box" style={{ position: "relative" }}>
-              <div className="shot" style={{ background: "var(--orange)", color: "var(--ink)" }}>[ERP SCREENSHOT]</div>
-              <span className="badge">{t.common.launchingSoon}</span>
-            </div>
-            <div className="tag">{h.erpTag}</div>
-            <h3 className="h3" style={{ fontSize: 22 }}>{h.erpName}</h3>
-            <p className="p sm">{h.erpText}</p>
-          </div>
+          {projects.slice(0, 2).map((p) => (
+            <ProjectCard key={p.slug} p={p} locale={locale} t={t.common} />
+          ))}
           <a href="#contact" className="card dashed rv">
             <IconBox name="plus" round />
             <h3 className="h3" style={{ fontSize: 24 }}>{t.common.nextProjectTitle}</h3>

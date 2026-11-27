@@ -1,8 +1,7 @@
-import { Router, type Request, type Response, type NextFunction } from "express";
+import { Router, type NextFunction, type Request, type Response } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
-import { env } from "../env.js";
-import { listContacts, markEmailed, saveContact } from "../db/index.js";
+import { markEmailed, saveContact } from "../db/index.js";
 import { sendContactMail } from "../lib/mailer.js";
 
 export const contactRouter = Router();
@@ -37,24 +36,6 @@ contactRouter.post("/", limiter, async (req: Request, res: Response, next: NextF
     if (emailed) await markEmailed(id);
 
     return res.status(201).json({ ok: true, id });
-  } catch (err) {
-    next(err);
-  }
-});
-
-function requireAdmin(req: Request, res: Response, next: NextFunction) {
-  const token = req.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token || token !== env.ADMIN_TOKEN) return res.status(401).json({ ok: false, error: "unauthorized" });
-  next();
-}
-
-// List messages, newest first: GET /api/contact?take=50&skip=0  (Authorization: Bearer ADMIN_TOKEN)
-contactRouter.get("/", requireAdmin, async (req, res, next) => {
-  try {
-    const take = Math.min(Number(req.query.take) || 50, 200);
-    const skip = Math.max(Number(req.query.skip) || 0, 0);
-    const { total, items } = await listContacts(take, skip);
-    res.json({ ok: true, total, items });
   } catch (err) {
     next(err);
   }

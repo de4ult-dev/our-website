@@ -33,12 +33,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. To see the messages sent through the contact form, open:
-http://localhost:4000/api/contact with the header `Authorization: Bearer local-admin-token-change-me`, or run:
-
-```bash
-curl -H "Authorization: Bearer local-admin-token-change-me" http://localhost:4000/api/contact
-```
+Open http://localhost:3000. Messages sent through the contact form show up in the admin dashboard at http://localhost:3000/admin (password: `admin12345`, set in `backend/.env`).
 
 On Windows, use `copy .env.example .env` in place of `cp`.
 
@@ -85,34 +80,46 @@ The site is then live at `https://yourdomain.com` and the API at `https://api.yo
 
 ---
 
-## Contact form
+## Contact form and admin dashboard
 
-- The form sends `POST https://api.yourdomain.com/api/contact`.
-- Messages are checked, limited to 5 per visitor every 10 minutes, and protected by a hidden spam-trap field.
-- **Email:** fill in the `SMTP_*`, `MAIL_FROM` and `MAIL_TO` settings. With Google Workspace, use `smtp.gmail.com`, port `587`, your address and an *App Password*. If email isn't set up, messages are still saved to the database.
-- **Read all messages:**
+- The form sends `POST https://api.yourdomain.com/api/contact`. Messages are checked, limited to 5 per visitor every 10 minutes, and protected by a hidden spam-trap field.
+- **Every message is saved to the database.** If email is set up (see below), each one is also emailed to `MAIL_TO`; hitting *Reply* answers the sender directly.
+- **Admin dashboard: `https://yourdomain.com/admin`** (locally: http://localhost:3000/admin). Sign in with `ADMIN_PASSWORD`. There you can:
+  - see counts (new, this week, replied, all)
+  - search by name, email, company or text, and filter by status
+  - open a message, reply by email or WhatsApp, mark it *replied*, *unread* or *archived*, or delete it
+  - export the list to a CSV file for Excel
+  Logins last 12 hours. Login attempts are limited to 10 every 15 minutes.
+- **Email setup:** fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` and `MAIL_TO`. With Google Workspace use `smtp.gmail.com`, port `587`, your address and an *App Password*.
+- **API for scripts:** `ADMIN_TOKEN` also works as an API key:
   ```bash
-  curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" https://api.yourdomain.com/api/contact
+  curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" https://api.yourdomain.com/api/admin/messages
   ```
 
 ---
 
 ## Edit the content
 
-All text is in two files, one for each language:
+**Projects:** all projects live in one file, `frontend/src/content/projects.ts`. To add one, copy an existing block, give it a new `slug` and fill in the English and Arabic text. It shows up on Home (first two) and on the Work page by itself. If you add a `caseStudy`, it also gets its own page at `/en/work/<slug>` and `/ar/work/<slug>`. Put its pictures in `frontend/public/projects/<slug>/` (see the README there).
+
+**All other text** is in two files, one per language:
 
 - `frontend/src/i18n/en.ts` — English
-- `frontend/src/i18n/ar.ts` — Arabic (it must have the same keys as the English file)
+- `frontend/src/i18n/ar.ts` — Arabic (same keys as the English file)
 
-**Before launch:** search both files for `[` and replace every placeholder, such as `[hello@yourdomain.com]`, `[City]`, `[ERP name]`, team names and the My Coach case study. Also set your WhatsApp number in `frontend/src/app/[lang]/contact/page.tsx` (`WHATSAPP_NUMBER`). Have a lawyer review the Privacy Policy and Terms.
+**Before launch:** search these files for `[` and replace every placeholder, such as `[hello@yourdomain.com]`, `[City]`, `[ERP name]`, team names and the My Coach case study. Set your WhatsApp number in `frontend/src/app/[lang]/contact/page.tsx` (`WHATSAPP_NUMBER`). Have a lawyer review the Privacy Policy and Terms.
 
-Logos and images are in `frontend/public/brand/`. Colours and styles are in `frontend/src/styles/globals.css`.
+Logos are in `frontend/public/brand/`. Colours and styles are in `frontend/src/styles/globals.css`.
+
+**Publishing a change:** test it with `npm run dev`, then `git add . && git commit -m "…" && git push`. On the server run `git pull && docker compose up -d --build`.
 
 ---
 
 ## بالعربي باختصار
 
 - الموقع: `frontend` — الـ Backend: `backend` — التشغيل على سيرفر: `docker-compose.yml`.
+- لوحة التحكم: `yourdomain.com/admin` بكلمة السر `ADMIN_PASSWORD` — فيها كل رسائل نموذج التواصل.
+- لإضافة مشروع: `frontend/src/content/projects.ts` — انسخ مشروعًا موجودًا وعدّله.
 - لتغيير أي نص: `frontend/src/i18n/en.ts` للإنجليزي و `frontend/src/i18n/ar.ts` للعربي.
 - للرفع على سيرفر: اربط الدومين بالسيرفر، انسخ `.env.example` إلى `.env` واملأه، ثم شغّل `docker compose up -d --build`.
 - قبل الإطلاق: ابحث عن `[` في ملفات النصوص واستبدل كل البيانات المؤقتة.

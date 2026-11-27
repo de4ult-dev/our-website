@@ -2,6 +2,7 @@ import express, { type NextFunction, type Request, type Response } from "express
 import cors from "cors";
 import helmet from "helmet";
 import { corsOrigins, env } from "./env.js";
+import { adminRouter } from "./routes/admin.js";
 import { contactRouter } from "./routes/contact.js";
 import { pool } from "./db/index.js";
 
@@ -10,7 +11,7 @@ export function createApp() {
   app.set("trust proxy", env.TRUST_PROXY);
   app.disable("x-powered-by");
   app.use(helmet());
-  app.use(cors({ origin: corsOrigins, methods: ["GET", "POST"], allowedHeaders: ["Content-Type", "Authorization"] }));
+  app.use(cors({ origin: corsOrigins, methods: ["GET", "POST", "PATCH", "DELETE"], allowedHeaders: ["Content-Type", "Authorization"] }));
   app.use(express.json({ limit: "50kb" }));
 
   app.get("/health", async (_req, res) => {
@@ -23,6 +24,7 @@ export function createApp() {
   });
 
   app.use("/api/contact", contactRouter);
+  app.use("/api/admin", adminRouter);
 
   app.use((_req, res) => res.status(404).json({ ok: false, error: "not_found" }));
 

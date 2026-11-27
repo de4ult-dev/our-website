@@ -6,7 +6,9 @@ const schema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   // Comma-separated list of sites allowed to call the API, e.g. https://default.com,https://www.default.com
   CORS_ORIGINS: z.string().default("http://localhost:3000"),
-  // Token for reading messages: Authorization: Bearer <ADMIN_TOKEN>
+  // Password for the admin dashboard at /admin
+  ADMIN_PASSWORD: z.string().min(8, "ADMIN_PASSWORD must be at least 8 characters"),
+  // Long random secret. Signs admin logins, and also works as an API key: Authorization: Bearer <ADMIN_TOKEN>
   ADMIN_TOKEN: z.string().min(16, "ADMIN_TOKEN must be at least 16 characters"),
   // Email (optional). If SMTP_HOST is empty, messages are only saved to the database.
   SMTP_HOST: z.string().optional().default(""),

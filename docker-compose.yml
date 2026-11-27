@@ -30,6 +30,7 @@ services:
       PORT: 4000
       DATABASE_URL: postgresql://default:${POSTGRES_PASSWORD}@db:5432/our_website
       CORS_ORIGINS: https://${DOMAIN},https://www.${DOMAIN}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}

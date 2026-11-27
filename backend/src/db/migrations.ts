@@ -22,4 +22,11 @@ export const migrations: { id: string; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS contact_messages_created_at_idx ON contact_messages (created_at DESC);
     `,
   },
+  {
+    id: "002_message_status",
+    sql: `
+      ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
+      CREATE INDEX IF NOT EXISTS contact_messages_status_idx ON contact_messages (status);
+    `,
+  },
 ];
