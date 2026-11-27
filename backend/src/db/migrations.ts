@@ -29,4 +29,29 @@ export const migrations: { id: string; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS contact_messages_status_idx ON contact_messages (status);
     `,
   },
+  {
+    id: "003_content",
+    sql: `
+      CREATE TABLE IF NOT EXISTS projects (
+        id         BIGSERIAL PRIMARY KEY,
+        slug       TEXT NOT NULL UNIQUE,
+        position   INTEGER NOT NULL DEFAULT 0,
+        published  BOOLEAN NOT NULL DEFAULT TRUE,
+        data       JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE TABLE IF NOT EXISTS team_members (
+        id         BIGSERIAL PRIMARY KEY,
+        position   INTEGER NOT NULL DEFAULT 0,
+        published  BOOLEAN NOT NULL DEFAULT TRUE,
+        data       JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE TABLE IF NOT EXISTS settings (
+        key        TEXT PRIMARY KEY,
+        value      JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `,
+  },
 ];

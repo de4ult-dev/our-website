@@ -4,23 +4,23 @@ import { PageHero, SectionHead } from "@/components/blocks";
 import { Arrow, IconBox } from "@/components/icons";
 import { Faq } from "@/components/interactive";
 import { load, type PageProps } from "@/i18n";
+import { tr } from "@/content/projects";
+import { getContent } from "@/lib/content";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { t } = await load(params);
   return { title: t.nav.contact, description: t.contact.lead };
 }
 
-// Put your WhatsApp number here in international format without "+" (e.g. 2010XXXXXXXX).
-const WHATSAPP_NUMBER = "";
-
 export default async function ContactPage({ params }: PageProps) {
   const { locale, t } = await load(params);
   const c = t.contact;
+  const { contact } = await getContent();
   const info = [
-    { icon: "mail", label: c.infoEmail, value: t.common.email, ltr: false },
-    { icon: "phone", label: c.infoPhone, value: t.common.phone, ltr: true },
-    { icon: "pin", label: c.infoOffice, value: c.infoOfficeValue, ltr: false },
-    { icon: "clock", label: c.infoHours, value: c.infoHoursValue, ltr: false },
+    { icon: "mail", label: c.infoEmail, value: contact.email, ltr: false },
+    { icon: "phone", label: c.infoPhone, value: contact.phone, ltr: true },
+    { icon: "pin", label: c.infoOffice, value: tr(contact.address, locale), ltr: false },
+    { icon: "clock", label: c.infoHours, value: tr(contact.hours, locale), ltr: false },
   ];
 
   return (
@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: PageProps) {
             </div>
           ))}
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={`https://wa.me/${contact.whatsapp}`}
             className="btn btn-amber"
             style={{ borderRadius: 20, minHeight: 68, justifyContent: "space-between", fontSize: 17 }}
           >

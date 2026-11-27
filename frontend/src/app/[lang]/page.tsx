@@ -1,13 +1,15 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/content/projects";
+import { tr } from "@/content/projects";
+import { getContent } from "@/lib/content";
 import { ArrowLink, Eyebrow, SectionHead } from "@/components/blocks";
 import { Arrow, CheckRow, Icon, IconBox } from "@/components/icons";
 import { load, type PageProps } from "@/i18n";
 
 export default async function HomePage({ params }: PageProps) {
   const { locale, t } = await load(params);
+  const { projects, contact } = await getContent();
   const h = t.home;
   const words = [...h.rotating, h.rotating[0]];
   const marquee = [...h.marquee, ...h.marquee];
@@ -130,9 +132,9 @@ export default async function HomePage({ params }: PageProps) {
             </h2>
             <p style={{ margin: 0, fontSize: 18, lineHeight: 1.7, color: "var(--blush)", maxWidth: 460 }}>{t.common.ctaText}</p>
             <div className="stack" style={{ gap: 16, marginTop: 12, fontSize: 17 }}>
-              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="mail" size={22} color="var(--amber)" />{t.common.email}</span>
-              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="phone" size={22} color="var(--amber)" /><span dir="ltr">{t.common.phone}</span></span>
-              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="pin" size={22} color="var(--amber)" />{t.common.city}</span>
+              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="mail" size={22} color="var(--amber)" />{contact.email}</span>
+              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="phone" size={22} color="var(--amber)" /><span dir="ltr">{contact.phone}</span></span>
+              <span style={{ display: "flex", gap: 14, alignItems: "center" }}><Icon name="pin" size={22} color="var(--amber)" />{tr(contact.city, locale)}</span>
             </div>
           </div>
           <div className="rv" style={{ flex: "1 1 380px", minWidth: 0, background: "var(--cream)", borderRadius: 24, padding: "clamp(24px, 4vw, 36px)" }}>

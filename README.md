@@ -29,11 +29,12 @@ npm run dev
 
 ```bash
 cd frontend
+cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Messages sent through the contact form show up in the admin dashboard at http://localhost:3000/admin (password: `admin12345`, set in `backend/.env`).
+Open http://localhost:3000. Messages sent through the contact form show up in the admin dashboard at http://localhost:3000/admin (password: `admin12345`, set in `backend/.env`). There you can also edit projects, the team and contact info.
 
 On Windows, use `copy .env.example .env` in place of `cp`.
 
@@ -70,7 +71,12 @@ The site is then live at `https://yourdomain.com` and the API at `https://api.yo
 
 **Update after a change:** `git pull && docker compose up -d --build`
 
-**Back up the database:** `docker compose exec db pg_dump -U default our_website > backup.sql`
+**Back up the database and uploaded images:**
+
+```bash
+docker compose exec db pg_dump -U default our_website > backup.sql
+docker run --rm -v our-website_uploads:/data -v "$PWD":/backup alpine tar czf /backup/uploads.tgz -C /data .
+```
 
 ### Other option: free hosting to start
 
@@ -100,18 +106,28 @@ The site is then live at `https://yourdomain.com` and the API at `https://api.yo
 
 ## Edit the content
 
-**Projects:** all projects live in one file, `frontend/src/content/projects.ts`. To add one, copy an existing block, give it a new `slug` and fill in the English and Arabic text. It shows up on Home (first two) and on the Work page by itself. If you add a `caseStudy`, it also gets its own page at `/en/work/<slug>` and `/ar/work/<slug>`. Put its pictures in `frontend/public/projects/<slug>/` (see the README there).
+### From the admin dashboard (no code)
 
-**All other text** is in two files, one per language:
+Sign in at `https://yourdomain.com/admin`:
+
+- **Projects** — add, edit, hide, reorder or delete projects. Each has English and Arabic text, a cover image, tags and categories (for the Work page filter). Turn on *This project has its own page* to write a case study with phone screenshots; it is published at `/en/work/<slug>` and `/ar/work/<slug>`. The first two projects also appear on the Home page.
+- **Team** — names, job titles and photos for the About page, in any order.
+- **Contact info** — email, phone, WhatsApp number, address, working hours and social links, used in the footer, the Contact page and the Home page.
+
+Changes show up on the site a few seconds after you save. Images are stored on the server (`uploads` volume) — include them in your backups.
+
+### In the code
+
+The rest of the text (services, FAQ, About story, legal pages…) is in two files, one per language:
 
 - `frontend/src/i18n/en.ts` — English
 - `frontend/src/i18n/ar.ts` — Arabic (same keys as the English file)
 
-**Before launch:** search these files for `[` and replace every placeholder, such as `[hello@yourdomain.com]`, `[City]`, `[ERP name]`, team names and the My Coach case study. Set your WhatsApp number in `frontend/src/app/[lang]/contact/page.tsx` (`WHATSAPP_NUMBER`). Have a lawyer review the Privacy Policy and Terms.
+**Before launch:** search these files for `[` and replace every placeholder, then fill in Projects, Team and Contact info in the admin. Have a lawyer review the Privacy Policy and Terms.
 
-Logos are in `frontend/public/brand/`. Colours and styles are in `frontend/src/styles/globals.css`.
+Logos are in `frontend/public/brand/`. Colours and styles are in `frontend/src/styles/globals.css`. The starting content the backend loads on first run is in `backend/src/content/seed.ts`.
 
-**Publishing a change:** test it with `npm run dev`, then `git add . && git commit -m "…" && git push`. On the server run `git pull && docker compose up -d --build`.
+**Publishing a code change:** test it with `npm run dev`, then `git add . && git commit -m "…" && git push`. On the server run `git pull && docker compose up -d --build`.
 
 ---
 
@@ -119,7 +135,7 @@ Logos are in `frontend/public/brand/`. Colours and styles are in `frontend/src/s
 
 - الموقع: `frontend` — الـ Backend: `backend` — التشغيل على سيرفر: `docker-compose.yml`.
 - لوحة التحكم: `yourdomain.com/admin` بكلمة السر `ADMIN_PASSWORD` — فيها كل رسائل نموذج التواصل.
-- لإضافة مشروع: `frontend/src/content/projects.ts` — انسخ مشروعًا موجودًا وعدّله.
+- من لوحة التحكم تقدر تضيف وتعدّل المشاريع وفريق العمل وصورهم وبيانات التواصل، والتعديل يظهر على الموقع خلال ثوانٍ.
 - لتغيير أي نص: `frontend/src/i18n/en.ts` للإنجليزي و `frontend/src/i18n/ar.ts` للعربي.
 - للرفع على سيرفر: اربط الدومين بالسيرفر، انسخ `.env.example` إلى `.env` واملأه، ثم شغّل `docker compose up -d --build`.
 - قبل الإطلاق: ابحث عن `[` في ملفات النصوص واستبدل كل البيانات المؤقتة.

@@ -32,9 +32,6 @@ const en = {
     rights: "© 2026 DEFAULT. All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
-    city: "[City], Egypt",
-    email: "[hello@yourdomain.com]",
-    phone: "[+20 1X XXXX XXXX]",
   },
   services: [
     {
@@ -165,12 +162,6 @@ const en = {
     ],
     teamEyebrow: "The team",
     teamTitle: "The people behind DEFAULT",
-    team: [
-      { name: "[Name]", role: "[Co-founder & CEO]" },
-      { name: "[Name]", role: "[Co-founder & CTO]" },
-      { name: "[Name]", role: "[UI/UX Designer]" },
-      { name: "[Name]", role: "[Developer]" },
-    ],
     expectEyebrow: "Working with us",
     expectTitle: "What you can expect from day one",
     expect: ["Direct access to the people building your product", "Honest timelines and clear pricing", "Weekly demos — you always see progress", "You own your code and your data"],
@@ -202,9 +193,7 @@ const en = {
     infoEmail: "Email",
     infoPhone: "Phone / WhatsApp",
     infoOffice: "Office",
-    infoOfficeValue: "[Address], [City], Egypt",
     infoHours: "Working hours",
-    infoHoursValue: "[Sun–Thu, 10am–6pm]",
     whatsapp: "Chat with us on WhatsApp",
     faqEyebrow: "FAQ",
     faqTitle: "Questions we often get",

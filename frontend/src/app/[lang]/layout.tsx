@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { Footer } from "@/components/blocks";
 import { dirOf, getDict, isLocale, locales } from "@/i18n";
+import { getContent } from "@/lib/content";
 import "@/styles/globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-export const dynamicParams = false;
+// Unknown languages are turned away by isLocale() below.
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -32,6 +33,7 @@ export default async function LangLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDict(lang);
+  const { contact } = await getContent();
   return (
     <html lang={lang} dir={dirOf(lang)}>
       <head>
@@ -49,7 +51,7 @@ export default async function LangLayout({ children, params }: { children: React
       <body>
         <Nav locale={lang} t={t.nav} />
         <main>{children}</main>
-        <Footer locale={lang} t={t.common} nav={t.nav} />
+        <Footer locale={lang} t={t.common} nav={t.nav} contact={contact} />
       </body>
     </html>
   );

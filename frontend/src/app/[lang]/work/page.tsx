@@ -4,7 +4,7 @@ import { Cta, PageHero } from "@/components/blocks";
 import { IconBox } from "@/components/icons";
 import { WorkFilter } from "@/components/interactive";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/content/projects";
+import { getContent } from "@/lib/content";
 import { load, type PageProps } from "@/i18n";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function WorkPage({ params }: PageProps) {
   const { locale, t } = await load(params);
   const w = t.workPage;
+  const { projects } = await getContent();
 
   const items = [
     ...projects.map((p) => ({ cats: p.categories as string[], node: <ProjectCard p={p} locale={locale} t={t.common} large /> })),

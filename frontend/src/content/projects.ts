@@ -1,21 +1,8 @@
 /*
-  ┌──────────────────────────────────────────────────────────────────────┐
-  │  PROJECTS — add, edit or remove projects here. Nothing else to touch. │
-  └──────────────────────────────────────────────────────────────────────┘
-
-  Each project shows up on the Work page (and the first ones on Home).
-  Give it a `caseStudy` and it also gets its own page at /en/work/<slug>
-  and /ar/work/<slug>. Without one, the card just shows `soonNote`.
-
-  Images: put them in  frontend/public/projects/<slug>/  and write the path
-  from "/projects/...", e.g. cover: "/projects/my-coach/cover.png".
-  Until you add images, coloured placeholders are shown.
-
-  Every text has { en, ar }. Text in [brackets] is a placeholder.
-
-  To add a project: copy one block below, change the slug (lowercase, no
-  spaces, e.g. "clinic-booking"), fill it in, save. Order here = order on
-  the site.
+  Default projects. The live site reads projects from the admin dashboard
+  (/admin → Projects). This list is only used when the site can't reach the
+  backend, and as the starting content the backend copies on first run
+  (see backend/src/content/seed.ts).
 */
 
 export type Localized = { en: string; ar: string };
@@ -34,6 +21,7 @@ export type Project = {
   summary: Localized;
   /** Card picture (optional) */
   cover?: string;
+  published?: boolean;
   /** Placeholder colours used while there is no cover picture */
   color: string;
   textColor: string;
@@ -56,7 +44,7 @@ export type Project = {
   };
 };
 
-export const projects: Project[] = [
+export const defaultProjects: Project[] = [
   {
     slug: "my-coach",
     name: { en: "My Coach", ar: "My Coach" },
@@ -130,4 +118,37 @@ export const projects: Project[] = [
 ];
 
 export const tr = (x: Localized, locale: "en" | "ar") => x[locale];
-export const projectsWithCaseStudy = () => projects.filter((p) => p.caseStudy);
+
+export type TeamMember = { name: Localized; role: Localized; photo?: string };
+
+export type ContactInfo = {
+  email: string;
+  phone: string;
+  /** digits only with country code, e.g. 201001234567 */
+  whatsapp: string;
+  address: Localized;
+  city: Localized;
+  hours: Localized;
+  linkedin: string;
+  facebook: string;
+  instagram: string;
+};
+
+export const defaultTeam: TeamMember[] = [
+  { name: { en: "[Name]", ar: "[الاسم]" }, role: { en: "[Co-founder & CEO]", ar: "[شريك مؤسس والرئيس التنفيذي]" } },
+  { name: { en: "[Name]", ar: "[الاسم]" }, role: { en: "[Co-founder & CTO]", ar: "[شريك مؤسس والمدير التقني]" } },
+  { name: { en: "[Name]", ar: "[الاسم]" }, role: { en: "[UI/UX Designer]", ar: "[مصمم UI/UX]" } },
+  { name: { en: "[Name]", ar: "[الاسم]" }, role: { en: "[Developer]", ar: "[مطوّر]" } },
+];
+
+export const defaultContact: ContactInfo = {
+  email: "[hello@yourdomain.com]",
+  phone: "[+20 1X XXXX XXXX]",
+  whatsapp: "",
+  address: { en: "[Address], [City], Egypt", ar: "[العنوان]، [المدينة]، مصر" },
+  city: { en: "[City], Egypt", ar: "[المدينة]، مصر" },
+  hours: { en: "[Sun–Thu, 10am–6pm]", ar: "[الأحد–الخميس، 10ص–6م]" },
+  linkedin: "",
+  facebook: "",
+  instagram: "",
+};

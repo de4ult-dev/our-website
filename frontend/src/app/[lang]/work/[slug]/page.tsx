@@ -2,20 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta, Eyebrow } from "@/components/blocks";
-import { projects, projectsWithCaseStudy, tr } from "@/content/projects";
+import { tr } from "@/content/projects";
+import { getContent } from "@/lib/content";
 import { load, locales } from "@/i18n";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export const dynamicParams = true; // unknown projects show the site's 404 page
 
-export function generateStaticParams() {
-  return locales.flatMap((lang) => projectsWithCaseStudy().map((p) => ({ lang, slug: p.slug })));
+export async function generateStaticParams() {
+  const { projects } = await getContent();
+  return locales.flatMap((lang) => projects.filter((p) => p.caseStudy).map((p) => ({ lang, slug: p.slug })));
 }
 
 async function get(params: Props["params"]) {
   const { slug } = await params;
   const { locale, t } = await load(params);
+  const { projects } = await getContent();
   const project = projects.find((p) => p.slug === slug && p.caseStudy);
   if (!project?.caseStudy) notFound();
   return { locale, t, p: project, cs: project.caseStudy };

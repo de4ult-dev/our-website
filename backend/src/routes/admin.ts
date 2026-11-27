@@ -3,6 +3,7 @@ import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { env } from "../env.js";
 import { createSession, requireAdmin, safeEqual } from "../lib/auth.js";
+import { adminContentRouter } from "./adminContent.js";
 import { STATUSES, contactStats, deleteContact, getContact, listContacts, setContactStatus } from "../db/index.js";
 
 export const adminRouter = Router();
@@ -21,6 +22,8 @@ adminRouter.post("/login", loginLimiter, (req, res) => {
 adminRouter.use(requireAdmin);
 
 adminRouter.get("/me", (_req, res) => res.json({ ok: true }));
+
+adminRouter.use(adminContentRouter);
 
 adminRouter.get("/stats", async (_req, res, next) => {
   try {

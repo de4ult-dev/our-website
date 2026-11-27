@@ -18,6 +18,15 @@ const schema = z.object({
   MAIL_FROM: z.string().optional().default(""),
   MAIL_TO: z.string().optional().default(""),
   TRUST_PROXY: z.coerce.number().default(1),
+  // Public address of this API, used to build links to uploaded images
+  PUBLIC_URL: z.string().default("http://localhost:4000"),
+  // Folder where uploaded images are kept
+  UPLOAD_DIR: z.string().default("./uploads"),
+  // Website address the API can reach, so the site refreshes right after you save in the admin.
+  // Leave empty to let the site refresh by itself within a few minutes.
+  FRONTEND_URL: z.string().optional().default(""),
+  // Shared secret for that refresh call. Must match REVALIDATE_SECRET in the frontend.
+  REVALIDATE_SECRET: z.string().optional().default(""),
 });
 
 const parsed = schema.safeParse(process.env);

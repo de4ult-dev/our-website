@@ -31,9 +31,6 @@ const ar: Dict = {
     rights: "© 2026 DEFAULT. جميع الحقوق محفوظة.",
     privacy: "سياسة الخصوصية",
     terms: "شروط الاستخدام",
-    city: "[المدينة]، مصر",
-    email: "[hello@yourdomain.com]",
-    phone: "[+20 1X XXXX XXXX]",
   },
   services: [
     {
@@ -164,12 +161,6 @@ const ar: Dict = {
     ],
     teamEyebrow: "الفريق",
     teamTitle: "الفريق وراء DEFAULT",
-    team: [
-      { name: "[الاسم]", role: "[شريك مؤسس والرئيس التنفيذي]" },
-      { name: "[الاسم]", role: "[شريك مؤسس والمدير التقني]" },
-      { name: "[الاسم]", role: "[مصمم UI/UX]" },
-      { name: "[الاسم]", role: "[مطوّر]" },
-    ],
     expectEyebrow: "العمل معنا",
     expectTitle: "ما تتوقعه منا من اليوم الأول",
     expect: ["تواصل مباشر مع من يبنون منتجك", "مواعيد واقعية وأسعار واضحة", "عروض أسبوعية لترى التقدم دائمًا", "الكود والبيانات ملكك بالكامل"],
@@ -201,9 +192,7 @@ const ar: Dict = {
     infoEmail: "البريد الإلكتروني",
     infoPhone: "الهاتف / واتساب",
     infoOffice: "المقر",
-    infoOfficeValue: "[العنوان]، [المدينة]، مصر",
     infoHours: "مواعيد العمل",
-    infoHoursValue: "[الأحد–الخميس، 10ص–6م]",
     whatsapp: "كلمنا على واتساب",
     faqEyebrow: "الأسئلة الشائعة",
     faqTitle: "أسئلة تصلنا كثيرًا",

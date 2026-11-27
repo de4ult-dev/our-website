@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Dict, Locale } from "@/i18n";
+import { tr, type ContactInfo } from "@/content/projects";
 import { Arrow } from "./icons";
 
 export function Eyebrow({ children, className = "in", onDark = false }: { children: ReactNode; className?: string; onDark?: boolean }) {
@@ -62,7 +63,7 @@ export function Cta({ locale, t, cta }: { locale: Locale; t: Dict["common"]; cta
   );
 }
 
-export function Footer({ locale, t, nav }: { locale: Locale; t: Dict["common"]; nav: Dict["nav"] }) {
+export function Footer({ locale, t, nav, contact }: { locale: Locale; t: Dict["common"]; nav: Dict["nav"]; contact: ContactInfo }) {
   const links = [
     ["", nav.home],
     ["/services", nav.services],
@@ -89,9 +90,14 @@ export function Footer({ locale, t, nav }: { locale: Locale; t: Dict["common"]; 
             <Link href={`/${locale}/privacy`} style={{ textDecoration: "underline" }}>{t.privacy}</Link>
             <Link href={`/${locale}/terms`} style={{ textDecoration: "underline" }}>{t.terms}</Link>
           </span>
-          <span>
-            {t.email} · {t.city} ·{" "}
-            <a href="https://www.linkedin.com" style={{ color: "var(--amber)" }}>LinkedIn</a>
+          <span style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px" }}>
+            {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+            <span>{tr(contact.city, locale)}</span>
+            {[["LinkedIn", contact.linkedin], ["Facebook", contact.facebook], ["Instagram", contact.instagram]]
+              .filter(([, url]) => url)
+              .map(([label, url]) => (
+                <a key={label} href={url} style={{ color: "var(--amber)" }} target="_blank" rel="noreferrer">{label}</a>
+              ))}
           </span>
         </div>
       </div>

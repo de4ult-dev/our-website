@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cta, Eyebrow, SectionHead } from "@/components/blocks";
 import { CheckRow } from "@/components/icons";
 import { load, type PageProps } from "@/i18n";
+import { tr } from "@/content/projects";
+import { getContent } from "@/lib/content";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { t } = await load(params);
@@ -18,6 +20,7 @@ const photoColors = [
 export default async function AboutPage({ params }: PageProps) {
   const { locale, t } = await load(params);
   const a = t.about;
+  const { team } = await getContent();
 
   return (
     <>
@@ -66,12 +69,16 @@ export default async function AboutPage({ params }: PageProps) {
       <section className="wrap sec">
         <SectionHead eyebrow={a.teamEyebrow} title={a.teamTitle} />
         <div className="row" style={{ gap: 24 }}>
-          {a.team.map((m, i) => (
-            <div key={i} className="card plain rv" style={{ flexBasis: 220 }}>
-              <div style={{ aspectRatio: "1", borderRadius: 24, background: photoColors[i][0], color: photoColors[i][1], display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-mono)", fontSize: 14 }}>[PHOTO]</div>
+          {team.map((m, i) => (
+            <div key={i} className="card plain rv" style={{ flexBasis: 220, maxWidth: 300 }}>
+              {m.photo ? (
+                <img src={m.photo} alt={tr(m.name, locale)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 24, display: "block" }} />
+              ) : (
+                <div style={{ aspectRatio: "1", borderRadius: 24, background: photoColors[i % 4][0], color: photoColors[i % 4][1], display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-mono)", fontSize: 14 }}>[PHOTO]</div>
+              )}
               <div className="stack" style={{ gap: 4 }}>
-                <span style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 20, color: "var(--burgundy)" }}>{m.name}</span>
-                <span style={{ fontSize: 15, color: "var(--muted)" }}>{m.role}</span>
+                <span style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 20, color: "var(--burgundy)" }}>{tr(m.name, locale)}</span>
+                <span style={{ fontSize: 15, color: "var(--muted)" }}>{tr(m.role, locale)}</span>
               </div>
             </div>
           ))}
