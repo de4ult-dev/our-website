@@ -15,7 +15,7 @@ export function ProjectVisual({ p, ratio, locale, t }: { p: Project; ratio: stri
         </div>
       ) : (
         <div className="shot" style={{ background: p.color, color: p.textColor, padding: 24, flexDirection: "column", alignItems: "stretch", gap: 14 }}>
-          <div style={{ height: 16, width: "40%", borderRadius: 6, background: "rgba(58,18,32,0.25)" }} />
+          <div style={{ height: 16, width: "40%", borderRadius: 6, background: "rgba(58,18,32,0.25)", alignSelf: "flex-end" }} />
           <div style={{ flex: 1, display: "flex", gap: 14 }}>
             <div style={{ flex: 1, borderRadius: 12, background: "rgba(255,244,230,0.55)" }} />
             <div style={{ flex: 2, borderRadius: 12, background: "rgba(255,244,230,0.75)", display: "flex", alignItems: "center", justifyContent: "center" }}>[SCREENSHOT]</div>

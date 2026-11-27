@@ -103,7 +103,10 @@ input, textarea, select, button { font: inherit; }
 
 /* ---------- cards & bits ---------- */
 .card { background: #fff; border: 1px solid var(--line-soft); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
-.card.plain { background: transparent; border: 0; padding: 0; border-radius: 24px; }
+/* Picture-and-text cards: on hover they get a white panel with room around the text.
+   The negative margin keeps them lined up with the other cards when not hovered. */
+.card.plain { background: transparent; border: 0; padding: 14px; margin: -14px; border-radius: 30px; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background .35s; }
+.card.plain:hover { background: #fff; box-shadow: 0 28px 50px -28px rgba(112, 31, 54, 0.35); }
 .card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -20px rgba(112, 31, 54, 0.35); }
 .ic { width: 52px; height: 52px; border-radius: 14px; background: var(--peach); color: var(--burgundy); display: flex; align-items: center; justify-content: center; flex: none; transition: background .35s, color .35s, transform .35s; }
 .card:hover .ic { background: var(--burgundy); color: var(--amber); transform: rotate(-6deg); }
