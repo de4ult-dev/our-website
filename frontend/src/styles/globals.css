@@ -137,7 +137,10 @@ input, textarea, select, button { font: inherit; }
 .blob { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--peach); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse 6s ease-in-out infinite; }
 .hero-img { position: relative; width: 100%; max-width: 360px; height: auto; display: block; animation: float 6s ease-in-out infinite; }
 .marquee { background: var(--burgundy); color: var(--cream); overflow: hidden; }
-.track { display: flex; width: max-content; padding-block: 24px; align-items: center; gap: 40px; font-family: var(--font-head); font-weight: 700; font-size: 22px; letter-spacing: 0.08em; white-space: nowrap; animation: marquee 28s linear infinite; }
+/* The strip is two identical halves. Sliding by exactly one half (-50%) lands on the same picture, so the loop is seamless.
+   The gap after the last word is padding inside each half, so both halves are exactly the same width. */
+.track { display: flex; width: max-content; padding-block: 24px; font-family: var(--font-head); font-weight: 700; font-size: 22px; letter-spacing: 0.08em; white-space: nowrap; animation: marquee 60s linear infinite; }
+.track-half { display: flex; flex: none; align-items: center; gap: 40px; padding-inline-end: 40px; }
 [dir="rtl"] .track { letter-spacing: 0; animation-name: marquee-rtl; }
 .track .d { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 .track .d.a { background: var(--amber); }

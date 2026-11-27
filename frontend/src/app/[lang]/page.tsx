@@ -12,7 +12,8 @@ export default async function HomePage({ params }: PageProps) {
   const { projects, contact } = await getContent();
   const h = t.home;
   const words = [...h.rotating, h.rotating[0]];
-  const marquee = [...h.marquee, ...h.marquee];
+  // Each half of the strip repeats the words enough to be wider than any screen.
+  const strip = [...h.marquee, ...h.marquee, ...h.marquee];
 
   return (
     <>
@@ -50,11 +51,15 @@ export default async function HomePage({ params }: PageProps) {
       {/* Marquee */}
       <div className="marquee" aria-hidden="true">
         <div className="track">
-          {marquee.map((w, i) => (
-            <span key={i} style={{ display: "contents" }}>
-              <span>{w}</span>
-              <span className={i % 7 === 2 || i % 7 === 6 ? "d a" : "d"} />
-            </span>
+          {[0, 1].map((half) => (
+            <div key={half} className="track-half">
+              {strip.map((w, i) => (
+                <span key={i} style={{ display: "contents" }}>
+                  <span>{w}</span>
+                  <span className={i % 7 === 2 || i % 7 === 6 ? "d a" : "d"} />
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
