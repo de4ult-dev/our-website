@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import { Footer } from "@/components/blocks";
 import { dirOf, getDict, isLocale, locales } from "@/i18n";
 import { getContent } from "@/lib/content";
+import type { ContactInfo } from "@/content/projects";
 import "@/styles/globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -32,6 +33,39 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
+/** Real values only: skips empty fields and template placeholders like "[City]". */
+const real = (v?: string) => (v && !v.includes("[") ? v.trim() : undefined);
+
+/** Structured data so search engines know the brand name, logo, contact and social profiles. */
+function siteJsonLd(contact: ContactInfo) {
+  const sameAs = [contact.linkedin, contact.facebook, contact.instagram].map(real).filter(Boolean);
+  const org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "DEFAULT",
+    alternateName: ["DEFAULT Software", "DEFAULT Egypt", "DEFAULT EG"],
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/logo.png`,
+    description: "Software development and tech solutions company in Egypt: websites, mobile apps, UI/UX, ERP systems and SaaS products.",
+    email: real(contact.email),
+    telephone: real(contact.phone),
+    address: real(contact.address.en) ? { "@type": "PostalAddress", streetAddress: real(contact.address.en), addressCountry: "EG" } : undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
+  };
+  const site = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "DEFAULT",
+    alternateName: ["DEFAULT Software", "default-eg.com"],
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: ["en", "ar"],
+  };
+  return JSON.stringify([org, site]).replace(/</g, "\\u003c");
+}
+
 export default async function LangLayout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -55,6 +89,7 @@ export default async function LangLayout({ children, params }: { children: React
         <Nav locale={lang} t={t.nav} />
         <main>{children}</main>
         <Footer locale={lang} t={t.common} nav={t.nav} contact={contact} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd(contact) }} />
         {UMAMI_URL && UMAMI_ID ? (
           <Script src={`${UMAMI_URL}/script.js`} data-website-id={UMAMI_ID} strategy="afterInteractive" />
         ) : null}
