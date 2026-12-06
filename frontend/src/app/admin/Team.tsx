@@ -72,7 +72,7 @@ export default function Team({ call }: { call: Call }) {
       <div className="ad-head ad-head-row">
         <div>
           <h1 className="ad-h1">Team</h1>
-          <p className="ad-muted">Shown on the About page in this order. Square photos look best.</p>
+          <p className="ad-muted">Shown on the About page in this order. Square photos look best. Hide everyone to remove the team section from the site.</p>
         </div>
         {!editing && <button className="btn btn-primary btn-sm" onClick={() => setEditing({ published: true, name: emptyL(), role: emptyL(), photo: "" })}>+ Add person</button>}
       </div>

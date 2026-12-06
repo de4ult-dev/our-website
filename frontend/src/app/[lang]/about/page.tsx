@@ -66,6 +66,8 @@ export default async function AboutPage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* The whole team section disappears when every member is hidden in the admin */}
+      {team.length > 0 && (
       <section className="wrap sec">
         <SectionHead eyebrow={a.teamEyebrow} title={a.teamTitle} />
         <div className="row" style={{ gap: 24 }}>
@@ -84,6 +86,7 @@ export default async function AboutPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+      )}
 
       <section className="wrap" style={{ paddingBottom: 112 }}>
         <div className="rv" style={{ background: "var(--burgundy-dark)", color: "var(--cream)", borderRadius: 28, padding: "clamp(28px, 5vw, 64px)", display: "flex", flexWrap: "wrap", gap: 40 }}>
