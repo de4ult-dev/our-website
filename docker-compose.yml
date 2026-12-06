@@ -1,6 +1,7 @@
 # Runs the whole site on one server:
 #   https://DOMAIN       -> website (Next.js)
 #   https://api.DOMAIN   -> backend (Express)
+#   https://analytics.DOMAIN -> visitor stats (Umami)
 # Caddy gets free HTTPS certificates automatically.
 # Setup: cp .env.example .env, fill it in, then: docker compose up -d --build
 
@@ -51,12 +52,39 @@ services:
       args:
         NEXT_PUBLIC_API_URL: https://api.${DOMAIN}
         NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+        NEXT_PUBLIC_UMAMI_URL: https://analytics.${DOMAIN}
+        NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     restart: unless-stopped
     environment:
       INTERNAL_API_URL: http://api:4000
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
     depends_on:
       - api
+
+  # Creates the "umami" database inside the same Postgres, once (safe to re-run)
+  umami-db-init:
+    image: postgres:17-alpine
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    command: >
+      sh -c "psql -h db -U default -d our_website -tAc \"SELECT 1 FROM pg_database WHERE datname='umami'\" | grep -q 1
+      || psql -h db -U default -d our_website -c 'CREATE DATABASE umami'"
+
+  # Visitor stats dashboard at https://analytics.DOMAIN (first login: admin / umami — change it right away)
+  umami:
+    image: docker.umami.is/umami-software/umami:latest
+    restart: unless-stopped
+    depends_on:
+      umami-db-init:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://default:${POSTGRES_PASSWORD}@db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET in .env}
+      DISABLE_TELEMETRY: 1
 
   caddy:
     image: caddy:2-alpine
@@ -73,6 +101,7 @@ services:
     depends_on:
       - web
       - api
+      - umami
 
 volumes:
   db-data:

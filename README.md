@@ -104,6 +104,16 @@ docker run --rm -v our-website_uploads:/data -v "$PWD":/backup alpine tar czf /b
 
 ---
 
+## Visitor stats (Umami)
+
+Umami runs next to the site at `https://analytics.DOMAIN` and shows views, visitors, top pages, referrers, countries and devices. It uses its own `umami` database inside the same Postgres, created automatically.
+
+1. Add a DNS **A** record `analytics` pointing to the server IP.
+2. In `.env` set `UMAMI_APP_SECRET` (`openssl rand -hex 32`), then `docker compose up -d`.
+3. Open `https://analytics.DOMAIN`, log in with `admin` / `umami` and change the password.
+4. **Settings → Websites → Add website** (domain: your domain). Copy its **Website ID** into `UMAMI_WEBSITE_ID` in `.env`.
+5. `docker compose up -d --build web` — the tracker is added to the public pages (not the admin).
+
 ## Edit the content
 
 ### From the admin dashboard (no code)

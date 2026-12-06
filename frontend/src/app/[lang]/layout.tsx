@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import Nav from "@/components/Nav";
 import { Footer } from "@/components/blocks";
 import { dirOf, getDict, isLocale, locales } from "@/i18n";
@@ -8,6 +9,8 @@ import { getContent } from "@/lib/content";
 import "@/styles/globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const UMAMI_URL = process.env.NEXT_PUBLIC_UMAMI_URL;
+const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 // Unknown languages are turned away by isLocale() below.
 
@@ -52,6 +55,9 @@ export default async function LangLayout({ children, params }: { children: React
         <Nav locale={lang} t={t.nav} />
         <main>{children}</main>
         <Footer locale={lang} t={t.common} nav={t.nav} contact={contact} />
+        {UMAMI_URL && UMAMI_ID ? (
+          <Script src={`${UMAMI_URL}/script.js`} data-website-id={UMAMI_ID} strategy="afterInteractive" />
+        ) : null}
       </body>
     </html>
   );

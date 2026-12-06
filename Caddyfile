@@ -11,3 +11,8 @@ api.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy api:4000
 }
+
+analytics.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy umami:3000
+}
