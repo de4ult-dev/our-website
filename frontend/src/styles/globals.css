@@ -177,6 +177,8 @@ textarea.input { resize: vertical; }
 .scr .bar { height: 14px; width: 55%; border-radius: 6px; background: currentColor; opacity: .3; }
 .scr .box { flex: 1; border-radius: 16px; border: 2px dashed currentColor; opacity: .6; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; }
 .scr .btnbar { height: 44px; border-radius: 12px; background: currentColor; opacity: .25; }
+.phone.real { height: 503px; padding: 10px; border-radius: 44px; }
+.phone.real .phone-screen { border-radius: 34px; background: #fff; }
 .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 14px; background: var(--ink); }
 
 /* ---------- footer ---------- */

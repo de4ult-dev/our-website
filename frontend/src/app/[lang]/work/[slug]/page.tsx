@@ -78,6 +78,8 @@ export default async function CaseStudyPage({ params }: Props) {
   ];
 
   const screens = [0, 1, 2].map((i) => cs.screens?.[i] || (p.mockup === "phone" ? gallery[i] : undefined));
+  // Real screenshots already include the phone's status bar and notch, so the frame hugs them.
+  const realScreens = screens.some(Boolean);
   const heroShot = p.cover || (p.mockup === "screen" ? gallery[0] : undefined);
 
   return (
@@ -103,12 +105,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="blob" style={{ width: 420, height: 420 }} />
           {p.mockup === "phone" ? (
             <div style={{ position: "relative", animation: "float 6s ease-in-out infinite" }}>
-              <div className="phone">
+              <div className={`phone${realScreens ? " real" : ""}`}>
                 <div className="phone-screen">
                   {screens.map((src, i) => (
                     <div key={i} className={`scr s${i + 1}`} style={{ background: screenColors[i].bg, color: screenColors[i].fg, padding: src ? 0 : undefined }}>
                       {src ? (
-                        <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }} />
                       ) : (
                         <>
                           <div className="bar" />
@@ -118,7 +120,7 @@ export default async function CaseStudyPage({ params }: Props) {
                       )}
                     </div>
                   ))}
-                  <div className="notch" />
+                  {!realScreens && <div className="notch" />}
                 </div>
               </div>
             </div>
