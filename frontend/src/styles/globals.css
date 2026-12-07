@@ -219,3 +219,15 @@ textarea.input { resize: vertical; }
   .phone { transform: scale(.82); }
 }
 @media (min-width: 761px) { .mmenu { display: none !important; } }
+
+/* Real phone screenshots on a project card */
+.shot-phones { gap: 4%; padding: 6% 6% 0; align-items: flex-end; overflow: hidden; }
+.mini-phone { width: 27%; aspect-ratio: 9 / 18.5; background: #1a0a10; border-radius: 18px; padding: 5px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.55); flex: none; }
+.mini-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 13px; display: block; }
+.mini-phone.mp2 { transform: translateY(-10%); }
+/* Screenshot gallery on a project page */
+.gallery { columns: 3 260px; column-gap: 20px; }
+.gallery.wide { columns: 2 440px; column-gap: 24px; }
+.gallery a { display: block; break-inside: avoid; margin-bottom: 20px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-soft); background: #fff; box-shadow: 0 18px 40px -28px rgba(58,18,32,.45); transition: transform .3s ease; }
+.gallery a:hover { transform: translateY(-4px); }
+.gallery img { display: block; width: 100%; height: auto; }

@@ -5,10 +5,22 @@ import { Arrow } from "./icons";
 
 /** The picture area of a project: its cover image, or a placeholder mockup in the project colours. */
 export function ProjectVisual({ p, ratio, locale, t }: { p: Project; ratio: string; locale: Locale; t: Dict["common"] }) {
+  // Phone products show their first portrait screenshots; screen products their first screenshot.
+  const shots = (p.gallery || []).filter(Boolean);
   return (
     <div className="shot-box" style={{ aspectRatio: ratio, position: "relative" }}>
       {p.cover ? (
         <img className="shot" src={p.cover} alt={tr(p.name, locale)} style={{ objectFit: "cover" }} />
+      ) : shots.length && p.mockup === "phone" ? (
+        <div className="shot shot-phones" style={{ background: p.color }}>
+          {shots.slice(0, 3).map((src, i) => (
+            <div key={src} className={`mini-phone mp${i + 1}`}>
+              <img src={src} alt={i === 0 ? tr(p.name, locale) : ""} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      ) : shots.length ? (
+        <img className="shot" src={shots[0]} alt={tr(p.name, locale)} loading="lazy" style={{ objectFit: "cover", objectPosition: "top left" }} />
       ) : p.mockup === "phone" ? (
         <div className="shot" style={{ background: p.color, color: p.textColor }}>
           <div style={{ width: "30%", aspectRatio: "1 / 2", borderRadius: 22, border: `5px solid ${p.textColor}`, display: "flex", alignItems: "center", justifyContent: "center" }}>[SCREEN]</div>
@@ -42,7 +54,7 @@ export default function ProjectCard({ p, locale, t, large = false }: { p: Projec
         <h3 className={large ? "h2" : "h3"} style={{ fontSize: large ? 30 : 22 }}>{tr(p.name, locale)}</h3>
         <p className={large ? "p" : "p sm"}>{tr(p.summary, locale)}</p>
         {href ? (
-          <span className="link" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--burgundy)" }}>{t.viewCaseStudy} <Arrow /></span>
+          <span className="link" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--burgundy)" }}>{p.type === "product" ? t.viewProduct : t.viewCaseStudy} <Arrow /></span>
         ) : (
           p.soonNote && <span style={{ fontWeight: 700, fontSize: 15, color: "var(--muted)" }}>{tr(p.soonNote, locale)}</span>
         )}

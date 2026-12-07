@@ -39,12 +39,12 @@
   "meta": [
    {
     "label": {
-     "en": "Client",
-     "ar": "العميل"
+     "en": "Product",
+     "ar": "المنتج"
     },
     "value": {
-     "en": "DEFAULT (our own product)",
-     "ar": "DEFAULT (منتج خاص بنا)"
+     "en": "Built and owned by DEFAULT",
+     "ar": "من تطوير وملكية DEFAULT"
     }
    },
    {
@@ -69,12 +69,12 @@
    },
    {
     "label": {
-     "en": "Services",
-     "ar": "الخدمات"
+     "en": "Status",
+     "ar": "الحالة"
     },
     "value": {
-     "en": "ERP · Web app · AI",
-     "ar": "ERP · تطبيق ويب · ذكاء اصطناعي"
+     "en": "Built and working",
+     "ar": "جاهز وشغال"
     }
    }
   ],
@@ -176,5 +176,6 @@
    "ar": "النظام متبني وشغال: محرك البيزنس والمساعد الذكي وواجهة الويب كاملين، والأساس متغطي بـ 9 مجموعات اختبارات أوتوماتيكية."
   },
   "screens": []
- }
+ },
+ "type": "product"
 }

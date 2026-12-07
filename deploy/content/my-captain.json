@@ -40,12 +40,12 @@
   "meta": [
    {
     "label": {
-     "en": "Client",
-     "ar": "العميل"
+     "en": "Product",
+     "ar": "المنتج"
     },
     "value": {
-     "en": "DEFAULT (our own product)",
-     "ar": "DEFAULT (منتج خاص بنا)"
+     "en": "Built and owned by DEFAULT",
+     "ar": "من تطوير وملكية DEFAULT"
     }
    },
    {
@@ -70,12 +70,12 @@
    },
    {
     "label": {
-     "en": "Services",
-     "ar": "الخدمات"
+     "en": "Status",
+     "ar": "الحالة"
     },
     "value": {
-     "en": "UI/UX · Mobile app · Web · Backend",
-     "ar": "UI/UX · تطبيق موبايل · ويب · Backend"
+     "en": "Built · preparing store launch",
+     "ar": "جاهز · بنجهزه للمتاجر"
     }
    }
   ],
@@ -166,5 +166,6 @@
    "ar": "المنتج متبني وشغال بالكامل (التطبيق ولوحة التحكم والسيرفر)، وبنجهّزه للنزول على Google Play وApp Store."
   },
   "screens": []
- }
+ },
+ "type": "product"
 }

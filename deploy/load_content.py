@@ -50,14 +50,16 @@ def upload(name):
         sys.exit(f"Upload {name} failed: {err.code} {err.read().decode('utf-8', 'replace')}")
 
 
-# Which existing project each file replaces (old slug or new slug), and its pictures.
+# Which existing project each file replaces (old slug or new slug), and its screenshots.
 PROJECTS = {
     "my-captain.json": {
         "slugs": {"my-coach", "my-captain"},
-        "cover": "my-captain-cover.jpg",
-        "screens": ["my-captain-screen-1.jpg", "my-captain-screen-2.jpg", "my-captain-screen-3.jpg"],
+        "gallery": ["mc-1-home.jpg", "mc-2-plan.jpg", "mc-3-day.jpg", "mc-4-exercise.jpg", "mc-5-food.jpg", "mc-6-upgrade.jpg", "mc-7-dashboard.jpg"],
     },
-    "default-erp.json": {"slugs": {"erp", "default-erp"}, "cover": "default-erp-cover.jpg", "screens": []},
+    "default-erp.json": {
+        "slugs": {"erp", "default-erp"},
+        "gallery": ["erp-1-dashboard.jpg", "erp-2-customers.jpg", "erp-3-products.jpg", "erp-4-purchasing.jpg", "erp-5-worker-transfers.jpg"],
+    },
 }
 
 existing = call("GET", "/projects")
@@ -65,8 +67,7 @@ items = existing.get("items", existing if isinstance(existing, list) else [])
 
 for filename, spec in PROJECTS.items():
     body = json.loads((CONTENT / filename).read_text(encoding="utf-8"))
-    body["cover"] = upload(spec["cover"])
-    body["caseStudy"]["screens"] = [upload(name) for name in spec["screens"]]
+    body["gallery"] = [upload(name) for name in spec["gallery"]]
     match = next((p for p in items if p.get("slug") in spec["slugs"]), None)
     if match:
         call("PUT", f"/projects/{match['id']}", body)

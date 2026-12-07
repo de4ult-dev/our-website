@@ -8,6 +8,8 @@ export const seedProjects: ProjectInput[] = [
   {
     slug: "my-coach",
     published: true,
+    type: "client",
+    gallery: [],
     name: L("My Coach", "My Coach"),
     categories: ["mobile", "design"],
     status: "live",
@@ -37,6 +39,8 @@ export const seedProjects: ProjectInput[] = [
   {
     slug: "erp",
     published: true,
+    type: "client",
+    gallery: [],
     name: L("[ERP name]", "[اسم النظام]"),
     categories: ["erp", "web"],
     status: "soon",

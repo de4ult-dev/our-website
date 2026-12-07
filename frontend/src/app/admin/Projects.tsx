@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { explain, emptyL, type Call, type L10n } from "./api";
-import { BiField, ImageField, RowTools, Section, TextField, Toggle, move } from "./fields";
+import { BiField, GalleryField, ImageField, RowTools, Section, TextField, Toggle, move } from "./fields";
 
 type Category = "web" | "mobile" | "erp" | "saas" | "design";
 type CaseStudy = {
@@ -27,6 +27,8 @@ export type Project = {
   tags: L10n[];
   summary: L10n;
   cover?: string;
+  type: "client" | "product";
+  gallery: string[];
   color: string;
   textColor: string;
   mockup: "phone" | "screen";
@@ -70,6 +72,8 @@ const blankProject = (): Project => ({
   tags: [],
   summary: emptyL(),
   cover: "",
+  type: "client",
+  gallery: [],
   color: "#701F36",
   textColor: "#FFD9A8",
   mockup: "screen",
@@ -274,6 +278,13 @@ function ProjectEditor({ call, initial, onCancel, onSaved }: { call: Call; initi
             </div>
           </fieldset>
           <label className="field">
+            Kind
+            <select className="input" value={p.type} onChange={(e) => set({ type: e.target.value as Project["type"] })}>
+              <option value="client">Client project (case study)</option>
+              <option value="product">Our own product</option>
+            </select>
+          </label>
+          <label className="field">
             Status
             <select className="input" value={p.status} onChange={(e) => set({ status: e.target.value as Project["status"] })}>
               <option value="live">Launched</option>
@@ -298,8 +309,15 @@ function ProjectEditor({ call, initial, onCancel, onSaved }: { call: Call; initi
         ))}
       </Section>
 
-      <Section title="Picture">
-        <ImageField label="Cover image" hint="shown on the card; wide images (16:10) look best" value={p.cover || ""} onChange={(cover) => set({ cover })} call={call} />
+      <Section title="Pictures">
+        <GalleryField
+          label="Screenshots"
+          hint="the first ones fill the card (3 phone screens, or 1 wide screen), all of them show in a gallery on the project page"
+          value={p.gallery}
+          onChange={(gallery) => set({ gallery })}
+          call={call}
+        />
+        <ImageField label="Cover image (optional)" hint="replaces the screenshots on the card; wide images (16:10) look best" value={p.cover || ""} onChange={(cover) => set({ cover })} call={call} />
         <div className="ad-grid3">
           <label className="field">
             Placeholder style

@@ -85,6 +85,55 @@ export function ImageField({ label, value, onChange, call, hint, ratio = "16 / 1
   );
 }
 
+/** A list of screenshots: upload several at once, reorder, remove. */
+export function GalleryField({ label, hint, value, onChange, call, max = 24 }: { label: string; hint?: string; value: string[]; onChange: (urls: string[]) => void; call: Call; max?: number }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+
+  async function pick(files: FileList | null) {
+    if (!files?.length) return;
+    setError("");
+    const list = Array.from(files).slice(0, max - value.length);
+    const added: string[] = [];
+    for (const [i, file] of list.entries()) {
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { setError(`${file.name}: use a PNG, JPG, WebP or GIF image.`); continue; }
+      if (file.size > 8 * 1024 * 1024) { setError(`${file.name} is bigger than 8 MB.`); continue; }
+      setBusy(`Uploading ${i + 1} of ${list.length}…`);
+      try {
+        const res = await call("/uploads", { method: "POST", headers: { "Content-Type": file.type }, body: file });
+        added.push(res.url);
+      } catch {
+        setError(`Upload of ${file.name} failed. Try again.`);
+      }
+    }
+    onChange([...value, ...added]);
+    setBusy("");
+    if (input.current) input.current.value = "";
+  }
+
+  return (
+    <div className="ad-img">
+      <span className="ad-label">{label}{hint && <span className="ad-hint"> — {hint}</span>}</span>
+      {!!value.length && (
+        <div className="ad-gallery">
+          {value.map((src, i) => (
+            <figure key={src + i} className="ad-gallery-item">
+              <img src={src} alt="" />
+              <RowTools onUp={() => onChange(move(value, i, -1))} onDown={() => onChange(move(value, i, 1))} onDelete={() => onChange(value.filter((_, j) => j !== i))} upDisabled={i === 0} downDisabled={i === value.length - 1} />
+            </figure>
+          ))}
+        </div>
+      )}
+      <button type="button" className="btn btn-outline btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => input.current?.click()} disabled={Boolean(busy) || value.length >= max}>
+        {busy || "+ Add screenshots"}
+      </button>
+      <input ref={input} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden onChange={(e) => pick(e.target.files)} />
+      {error && <p className="form-error">{error}</p>}
+    </div>
+  );
+}
+
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
     <section className="ad-sec">

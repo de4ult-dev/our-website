@@ -152,3 +152,6 @@ body.admin { background: #f7efe6; font-family: var(--font-body); }
   .ad-item-actions { width: 100%; justify-content: flex-start; }
   .ad-inline { flex-direction: column; align-items: stretch; }
 }
+.ad-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.ad-gallery-item { margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.ad-gallery-item img { width: 100%; height: 150px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); background: var(--cream); }

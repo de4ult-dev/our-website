@@ -21,6 +21,10 @@ export type Project = {
   summary: Localized;
   /** Card picture (optional) */
   cover?: string;
+  /** "product" = our own product (product page), "client" = client work (case study) */
+  type?: "client" | "product";
+  /** Screenshots: the first ones fill the card when there is no cover, all show in the page gallery */
+  gallery?: string[];
   published?: boolean;
   /** Placeholder colours used while there is no cover picture */
   color: string;

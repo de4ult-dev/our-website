@@ -24,6 +24,7 @@ const en = {
     ctaText: "Tell us about your project and we'll get back to you within one business day.",
     launchingSoon: "Launching soon",
     viewCaseStudy: "View case study",
+    viewProduct: "Explore the product",
     seeAllWork: "See all work",
     allServices: "All services",
     moreAboutUs: "More about us",
@@ -105,7 +106,7 @@ const en = {
     workTitle: "What we've been building",
     aboutEyebrow: "About DEFAULT",
     aboutTitle: "A young team that treats your product like its own.",
-    aboutText: "DEFAULT is a software development and tech solutions company based in [City], Egypt. We work closely with startups and growing businesses to turn ideas into reliable digital products.",
+    aboutText: "DEFAULT is a software development and tech solutions company based in Giza, Egypt. We work closely with startups and growing businesses to turn ideas into reliable digital products.",
     aboutPoints: ["One team for design, development and support", "Clear pricing and weekly progress updates", "Modern, well-documented code you own", "Long-term support after launch"],
   },
   servicesPage: {
@@ -144,11 +145,24 @@ const en = {
       tech: { eyebrow: "Tech", title: "Built with" },
       result: { eyebrow: "Result", title: "The outcome" },
     },
+    gallery: { eyebrow: "Screens", title: "Screenshots" },
+  },
+  product: {
+    back: "All work",
+    eyebrow: "Our product",
+    sections: {
+      overview: { eyebrow: "Overview", title: "What it is" },
+      challenge: { eyebrow: "The problem", title: "What it solves" },
+      solution: { eyebrow: "How it works", title: "Inside the product" },
+      tech: { eyebrow: "Tech", title: "Built with" },
+      result: { eyebrow: "Status", title: "Where it is now" },
+    },
+    gallery: { eyebrow: "Screens", title: "See it in action" },
   },
   about: {
     eyebrow: "About DEFAULT",
     title: "A young team that treats your product like its own.",
-    lead: "DEFAULT is a software development and tech solutions company based in [City], Egypt. We build websites, mobile apps, ERP systems and SaaS products for startups and growing businesses — and we stay with them after launch.",
+    lead: "DEFAULT is a software development and tech solutions company based in Giza, Egypt. We build websites, mobile apps, ERP systems and SaaS products for startups and growing businesses — and we stay with them after launch.",
     rows: [
       { eyebrow: "Our story", title: "Why we started", text: "[Two or three sentences on how DEFAULT started — who founded it, when, and what you wanted to do differently.]" },
       { eyebrow: "Mission", title: "What drives us", text: "To help businesses in Egypt and beyond turn ideas into reliable digital products — built well, delivered on time and supported for the long run." },

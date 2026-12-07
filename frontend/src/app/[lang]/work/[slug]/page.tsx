@@ -37,7 +37,9 @@ const screenColors = [
 
 export default async function CaseStudyPage({ params }: Props) {
   const { locale, t, p, cs } = await get(params);
-  const L = t.caseStudy;
+  const isProduct = p.type === "product";
+  const L = isProduct ? t.product : t.caseStudy;
+  const gallery = (p.gallery || []).filter(Boolean);
   const name = tr(p.name, locale);
 
   const sections = [
@@ -75,7 +77,8 @@ export default async function CaseStudyPage({ params }: Props) {
     { ...L.sections.result, body: <p className="p">{tr(cs.result, locale)}</p> },
   ];
 
-  const screens = [0, 1, 2].map((i) => cs.screens?.[i]);
+  const screens = [0, 1, 2].map((i) => cs.screens?.[i] || (p.mockup === "phone" ? gallery[i] : undefined));
+  const heroShot = p.cover || (p.mockup === "screen" ? gallery[0] : undefined);
 
   return (
     <>
@@ -122,7 +125,7 @@ export default async function CaseStudyPage({ params }: Props) {
           ) : (
             <div style={{ position: "relative", width: "100%", maxWidth: 520 }}>
               <div className="shot-box" style={{ aspectRatio: "16 / 10", boxShadow: "0 40px 80px -30px rgba(58,18,32,0.5)" }}>
-                {p.cover ? <img className="shot" src={p.cover} alt="" style={{ objectFit: "cover" }} /> : <div className="shot" style={{ background: p.color, color: p.textColor }}>[SCREENSHOT]</div>}
+                {heroShot ? <img className="shot" src={heroShot} alt="" style={{ objectFit: "cover", objectPosition: "top left" }} /> : <div className="shot" style={{ background: p.color, color: p.textColor }}>[SCREENSHOT]</div>}
               </div>
             </div>
           )}
@@ -140,6 +143,22 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         ))}
       </section>
+
+      {!!gallery.length && (
+        <section className="wrap" style={{ paddingBottom: 96 }}>
+          <div className="rv" style={{ marginBottom: 32 }}>
+            <p className="eyebrow">{L.gallery.eyebrow}</p>
+            <h2 className="h2 sm">{L.gallery.title}</h2>
+          </div>
+          <div className={`gallery${p.mockup === "screen" ? " wide" : ""}`}>
+            {gallery.map((src, i) => (
+              <a key={src} href={src} target="_blank" rel="noopener" className="rv">
+                <img src={src} alt={`${name} — ${i + 1}`} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {cs.quote && (
         <section className="wrap rv" style={{ paddingBottom: 112 }}>
