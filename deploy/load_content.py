@@ -36,18 +36,38 @@ def call(method, path, body=None):
         sys.exit(f"{method} {path} failed: {err.code} {err.read().decode('utf-8', 'replace')}")
 
 
-# Which existing project each file replaces (old slug or new slug).
+def upload(name):
+    """Upload deploy/content/images/<name> and return its public URL."""
+    path = CONTENT / "images" / name
+    kind = "image/png" if path.suffix == ".png" else "image/jpeg"
+    req = urllib.request.Request(API + "/uploads", data=path.read_bytes(), method="POST")
+    req.add_header("Authorization", f"Bearer {TOKEN}")
+    req.add_header("Content-Type", kind)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as res:
+            return json.loads(res.read().decode("utf-8"))["url"]
+    except urllib.error.HTTPError as err:
+        sys.exit(f"Upload {name} failed: {err.code} {err.read().decode('utf-8', 'replace')}")
+
+
+# Which existing project each file replaces (old slug or new slug), and its pictures.
 PROJECTS = {
-    "my-captain.json": {"my-coach", "my-captain"},
-    "default-erp.json": {"erp", "default-erp"},
+    "my-captain.json": {
+        "slugs": {"my-coach", "my-captain"},
+        "cover": "my-captain-cover.jpg",
+        "screens": ["my-captain-screen-1.jpg", "my-captain-screen-2.jpg", "my-captain-screen-3.jpg"],
+    },
+    "default-erp.json": {"slugs": {"erp", "default-erp"}, "cover": "default-erp-cover.jpg", "screens": []},
 }
 
 existing = call("GET", "/projects")
 items = existing.get("items", existing if isinstance(existing, list) else [])
 
-for filename, slugs in PROJECTS.items():
+for filename, spec in PROJECTS.items():
     body = json.loads((CONTENT / filename).read_text(encoding="utf-8"))
-    match = next((p for p in items if p.get("slug") in slugs), None)
+    body["cover"] = upload(spec["cover"])
+    body["caseStudy"]["screens"] = [upload(name) for name in spec["screens"]]
+    match = next((p for p in items if p.get("slug") in spec["slugs"]), None)
     if match:
         call("PUT", f"/projects/{match['id']}", body)
         print(f"Updated  {body['slug']}")
