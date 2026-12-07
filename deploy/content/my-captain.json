@@ -1,0 +1,170 @@
+{
+ "slug": "my-captain",
+ "published": true,
+ "name": {
+  "en": "My Captain",
+  "ar": "My Captain"
+ },
+ "categories": [
+  "mobile",
+  "web",
+  "design"
+ ],
+ "status": "live",
+ "tags": [
+  {
+   "en": "Mobile app",
+   "ar": "تطبيق موبايل"
+  },
+  {
+   "en": "Web dashboard",
+   "ar": "لوحة تحكم ويب"
+  },
+  {
+   "en": "UI/UX",
+   "ar": "UI/UX"
+  }
+ ],
+ "summary": {
+  "en": "An online fitness coaching platform: trainees follow personalised workouts and meals on their phone, and coaches run plans, chat and payments from one dashboard.",
+  "ar": "منصة تدريب لياقة أونلاين: المتدرب يتابع تمارينه ووجباته من الموبايل، والمدرب يدير الخطط والمحادثات والاشتراكات من لوحة تحكم واحدة."
+ },
+ "color": "#701F36",
+ "textColor": "#FFD9A8",
+ "mockup": "phone",
+ "caseStudy": {
+  "lead": {
+   "en": "An online coaching business in a box: a mobile app for trainees and a dashboard for coaches and admins, sharing one server.",
+   "ar": "بيزنس تدريب أونلاين كامل في منصة واحدة: تطبيق موبايل للمتدربين ولوحة تحكم للمدربين والإدارة، على سيرفر واحد."
+  },
+  "meta": [
+   {
+    "label": {
+     "en": "Client",
+     "ar": "العميل"
+    },
+    "value": {
+     "en": "DEFAULT (our own product)",
+     "ar": "DEFAULT (منتج خاص بنا)"
+    }
+   },
+   {
+    "label": {
+     "en": "Industry",
+     "ar": "المجال"
+    },
+    "value": {
+     "en": "Fitness & coaching",
+     "ar": "اللياقة والتدريب"
+    }
+   },
+   {
+    "label": {
+     "en": "Platform",
+     "ar": "المنصة"
+    },
+    "value": {
+     "en": "Android · iPhone · Web dashboard",
+     "ar": "أندرويد · آيفون · لوحة تحكم ويب"
+    }
+   },
+   {
+    "label": {
+     "en": "Services",
+     "ar": "الخدمات"
+    },
+    "value": {
+     "en": "UI/UX · Mobile app · Web · Backend",
+     "ar": "UI/UX · تطبيق موبايل · ويب · Backend"
+    }
+   }
+  ],
+  "overview": {
+   "en": "Online fitness coaches usually juggle WhatsApp, spreadsheets and PDFs to send plans, follow up with trainees and collect payments. We built My Captain to put the whole coaching business in one place: trainees get their plan, their meals and their coach in one app, and coaches and admins manage everyone from a dashboard.",
+   "ar": "المدربين اللي بيشتغلوا أونلاين غالبًا بيستخدموا واتساب وملفات Excel وPDF عشان يبعتوا الخطط ويتابعوا المتدربين ويحصّلوا الاشتراكات. بنينا My Captain عشان البيزنس كله يبقى في مكان واحد: المتدرب يلاقي خطته ووجباته ومدربه في تطبيق واحد، والمدربين والإدارة يتابعوا الكل من لوحة تحكم."
+  },
+  "challenge": {
+   "en": "Three kinds of users with different needs (trainee, coach and admin); private health documents and body photos that must stay private; payments in Egypt, where most people pay by InstaPay or mobile wallet; and a product that works fully in Arabic and English.",
+   "ar": "تلات أنواع مستخدمين باحتياجات مختلفة (متدرب ومدرب وإدارة)، وملفات صحية وصور جسم لازم تفضل خاصة، ودفع في مصر حيث أغلب الناس بتدفع بـ InstaPay أو المحافظ الإلكترونية، ومنتج شغال بالكامل بالعربي والإنجليزي."
+  },
+  "solution": {
+   "en": "One React Native (Expo) codebase for Android and iPhone, a React dashboard, and one Node.js server shared by both, so a change on one side shows on the other straight away. Coaches only see their own trainees. Pro plans are paid by InstaPay or wallet: the trainee uploads the receipt, the admin approves it and Pro unlocks at once, with renewal reminders 3 days before a plan ends. Private files are checked on every request.",
+   "ar": "كود واحد بـ React Native (Expo) لأندرويد وآيفون، ولوحة تحكم بـ React، وسيرفر Node.js واحد للاتنين، فأي تعديل في ناحية يظهر في التانية فورًا. كل مدرب بيشوف متدربينه بس. اشتراك Pro بيتدفع بـ InstaPay أو المحفظة: المتدرب يرفع الإيصال، والإدارة توافق، وPro يتفعّل فورًا، مع تذكير بالتجديد قبل نهاية الاشتراك بـ 3 أيام. وكل ملف خاص بيتأكد من صلاحية فتحه مع كل طلب."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Personal plans",
+     "ar": "خطط شخصية"
+    },
+    "text": {
+     "en": "Day-by-day workouts with exercise videos, sets, reps and rest times.",
+     "ar": "تمارين يوم بيوم مع فيديوهات التمارين والمجموعات والعدّات ووقت الراحة."
+    }
+   },
+   {
+    "title": {
+     "en": "Meals & targets",
+     "ar": "الوجبات والأهداف"
+    },
+    "text": {
+     "en": "A meal library with calories and macros, plus personal calorie and macro targets.",
+     "ar": "مكتبة وجبات بالسعرات والماكروز، وأهداف سعرات وماكروز شخصية لكل متدرب."
+    }
+   },
+   {
+    "title": {
+     "en": "Progress tracking",
+     "ar": "متابعة التقدم"
+    },
+    "text": {
+     "en": "Activity, streaks, steps, body photos and health documents in one place.",
+     "ar": "النشاط والاستمرارية والخطوات وصور الجسم والملفات الصحية في مكان واحد."
+    }
+   },
+   {
+    "title": {
+     "en": "Chat & notifications",
+     "ar": "محادثة وإشعارات"
+    },
+    "text": {
+     "en": "Real-time chat with the coach and reminders that keep trainees on track.",
+     "ar": "محادثة فورية مع المدرب وتذكيرات بتخلّي المتدرب ملتزم."
+    }
+   },
+   {
+    "title": {
+     "en": "Pro subscriptions",
+     "ar": "اشتراكات Pro"
+    },
+    "text": {
+     "en": "Admins set the plans and prices; payments are approved from the dashboard.",
+     "ar": "الإدارة بتحدد الباقات والأسعار، والمدفوعات بتتراجع وتتوافق من لوحة التحكم."
+    }
+   },
+   {
+    "title": {
+     "en": "Coach & admin dashboard",
+     "ar": "لوحة تحكم للمدرب والإدارة"
+    },
+    "text": {
+     "en": "Coaches build plans and answer chats; admins run coaches, trainees, prices, payments and revenue.",
+     "ar": "المدرب بيعمل الخطط ويرد على المحادثات، والإدارة بتدير المدربين والمتدربين والأسعار والمدفوعات والإيرادات."
+    }
+   }
+  ],
+  "tech": [
+   "React Native (Expo)",
+   "React",
+   "Vite",
+   "Node.js",
+   "Express",
+   "MongoDB Atlas"
+  ],
+  "result": {
+   "en": "Built and working end to end (app, dashboard and server) and being prepared for release on Google Play and the App Store.",
+   "ar": "المنتج متبني وشغال بالكامل (التطبيق ولوحة التحكم والسيرفر)، وبنجهّزه للنزول على Google Play وApp Store."
+  },
+  "screens": []
+ }
+}

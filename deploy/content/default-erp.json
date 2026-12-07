@@ -1,0 +1,180 @@
+{
+ "slug": "default-erp",
+ "published": true,
+ "name": {
+  "en": "DEFAULT ERP",
+  "ar": "DEFAULT ERP"
+ },
+ "categories": [
+  "erp",
+  "web"
+ ],
+ "status": "live",
+ "tags": [
+  {
+   "en": "ERP system",
+   "ar": "نظام ERP"
+  },
+  {
+   "en": "Web app",
+   "ar": "تطبيق ويب"
+  },
+  {
+   "en": "AI assistant",
+   "ar": "مساعد ذكي"
+  }
+ ],
+ "summary": {
+  "en": "One system for stock, purchasing, sales and money, built for businesses that import, store and sell goods, in Arabic and English and two currencies.",
+  "ar": "نظام واحد للمخزون والمشتريات والمبيعات والفلوس، معمول للشركات اللي بتستورد وتخزّن وتبيع، بالعربي والإنجليزي وبعملتين."
+ },
+ "color": "#F47721",
+ "textColor": "#3A1220",
+ "mockup": "screen",
+ "caseStudy": {
+  "lead": {
+   "en": "A trade and inventory system that connects every container, product, invoice, payment and cashbox, with an AI assistant you can ask in Arabic or English.",
+   "ar": "نظام تجارة ومخزون بيربط كل كونتينر ومنتج وفاتورة ودفعة وخزنة ببعض، ومعاه مساعد ذكي تسأله بالعربي أو الإنجليزي."
+  },
+  "meta": [
+   {
+    "label": {
+     "en": "Client",
+     "ar": "العميل"
+    },
+    "value": {
+     "en": "DEFAULT (our own product)",
+     "ar": "DEFAULT (منتج خاص بنا)"
+    }
+   },
+   {
+    "label": {
+     "en": "Industry",
+     "ar": "المجال"
+    },
+    "value": {
+     "en": "Import, trade & distribution",
+     "ar": "الاستيراد والتجارة والتوزيع"
+    }
+   },
+   {
+    "label": {
+     "en": "Platform",
+     "ar": "المنصة"
+    },
+    "value": {
+     "en": "Web (any browser)",
+     "ar": "ويب (أي متصفح)"
+    }
+   },
+   {
+    "label": {
+     "en": "Services",
+     "ar": "الخدمات"
+    },
+    "value": {
+     "en": "ERP · Web app · AI",
+     "ar": "ERP · تطبيق ويب · ذكاء اصطناعي"
+    }
+   }
+  ],
+  "overview": {
+   "en": "Importers, distributors and traders often run on spreadsheets, notebooks and separate accounting tools, so stock, debts and cash never quite match. DEFAULT ERP brings everything into one system, so stock, balances and cash are always up to date.",
+   "ar": "المستوردين والموزعين والتجار غالبًا شغالين بملفات Excel ودفاتر وبرامج حسابات منفصلة، فالمخزون والديون والكاش عمرهم ما بيتطابقوا. DEFAULT ERP بيجمع كل ده في نظام واحد، فالمخزون والأرصدة والكاش دايمًا مظبوطين."
+  },
+  "challenge": {
+   "en": "Spreading shipping and extra costs across containers into a true landed cost; payments in USD and local currency at a recorded exchange rate; stock handed to field workers before it is invoiced; money that must stay exact; and different people who should only see what their role allows.",
+   "ar": "توزيع مصاريف الشحن والمصاريف الإضافية على الكونتينرات عشان نوصل لتكلفة حقيقية، ودفع بالدولار والعملة المحلية بسعر صرف متسجّل، وبضاعة بتتسلم لمندوبين قبل ما تتفوتر، وفلوس لازم تفضل مظبوطة بالقرش، وناس كل واحد يشوف اللي صلاحيته تسمح بيه بس."
+  },
+  "solution": {
+   "en": "Amounts are calculated with decimal precision, never rounded floating-point numbers. Each operation (an invoice, a transfer, a container arrival) saves completely or not at all, and every important change is recorded in an audit trail. Six roles plus extra permissions control access, and DEFAULT AI answers questions from live data while respecting each user's role.",
+   "ar": "المبالغ بتتحسب بدقة عشرية من غير تقريب. كل عملية (فاتورة أو تحويل أو وصول كونتينر) يا تتحفظ كاملة يا ما تتحفظش خالص، وكل تعديل مهم بيتسجل في سجل مراجعة. فيه 6 أدوار وصلاحيات إضافية بتتحكم في الوصول، وDEFAULT AI بيجاوب من البيانات الحية وبيحترم صلاحية كل مستخدم."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Purchasing & containers",
+     "ar": "المشتريات والكونتينرات"
+    },
+    "text": {
+     "en": "Import containers with FOB cost, extra costs spread into a true landed cost.",
+     "ar": "كونتينرات الاستيراد بتكلفة FOB، والمصاريف الإضافية بتتوزع للوصول لتكلفة حقيقية."
+    }
+   },
+   {
+    "title": {
+     "en": "Products & inventory",
+     "ar": "المنتجات والمخزون"
+    },
+    "text": {
+     "en": "Stock levels, low-stock alerts, damaged stock and stock value.",
+     "ar": "كميات المخزون وتنبيهات النقص والتالف وقيمة المخزون."
+    }
+   },
+   {
+    "title": {
+     "en": "Sales, returns & exchanges",
+     "ar": "المبيعات والمرتجعات والاستبدال"
+    },
+    "text": {
+     "en": "Invoices with partial payments, returns and exchanges back into stock.",
+     "ar": "فواتير بدفعات جزئية، ومرتجعات واستبدال بيرجعوا للمخزون."
+    }
+   },
+   {
+    "title": {
+     "en": "Collections & treasury",
+     "ar": "التحصيل والخزنة"
+    },
+    "text": {
+     "en": "Payments in USD or local currency, with balances per cashbox and currency.",
+     "ar": "تحصيل بالدولار أو العملة المحلية، وأرصدة لكل خزنة وكل عملة."
+    }
+   },
+   {
+    "title": {
+     "en": "Worker transfers",
+     "ar": "تحويلات المندوبين"
+    },
+    "text": {
+     "en": "Stock handed to field workers and invoiced once confirmed.",
+     "ar": "بضاعة بتتسلم للمندوبين وبتتفوتر بعد التأكيد."
+    }
+   },
+   {
+    "title": {
+     "en": "Dashboard & reports",
+     "ar": "لوحة التحكم والتقارير"
+    },
+    "text": {
+     "en": "Revenue, receivables, payables, stock value and best sellers.",
+     "ar": "الإيرادات والمستحقات والمديونيات وقيمة المخزون والأكثر مبيعًا."
+    }
+   },
+   {
+    "title": {
+     "en": "DEFAULT AI",
+     "ar": "DEFAULT AI"
+    },
+    "text": {
+     "en": "Ask questions like “How much does this customer owe?” in Arabic or English.",
+     "ar": "اسأل أسئلة زي «العميل ده عليه كام؟» بالعربي أو الإنجليزي."
+    }
+   }
+  ],
+  "tech": [
+   "React 19",
+   "Vite",
+   "Tailwind CSS",
+   "Node.js",
+   "Express 5",
+   "MongoDB",
+   "Hugging Face Transformers"
+  ],
+  "result": {
+   "en": "Built and working: the business engine, AI assistant and web interface are complete, with the core covered by 9 automated test suites.",
+   "ar": "النظام متبني وشغال: محرك البيزنس والمساعد الذكي وواجهة الويب كاملين، والأساس متغطي بـ 9 مجموعات اختبارات أوتوماتيكية."
+  },
+  "screens": []
+ }
+}

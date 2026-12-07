@@ -1,0 +1,20 @@
+{
+ "email": "info@default-eg.com",
+ "phone": "+20 110 360 0697",
+ "whatsapp": "201103600697",
+ "address": {
+  "en": "Al-Ahram Gardens, Giza, Egypt",
+  "ar": "حدائق الأهرام، الجيزة، مصر"
+ },
+ "city": {
+  "en": "Giza, Egypt",
+  "ar": "الجيزة، مصر"
+ },
+ "hours": {
+  "en": "Sun–Thu, 10am–6pm",
+  "ar": "الأحد–الخميس، 10ص–6م"
+ },
+ "linkedin": "",
+ "facebook": "",
+ "instagram": ""
+}
