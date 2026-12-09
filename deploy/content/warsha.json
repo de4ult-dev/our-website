@@ -1,0 +1,191 @@
+{
+ "slug": "warsha",
+ "published": true,
+ "type": "concept",
+ "name": {
+  "en": "Warsha",
+  "ar": "ورشة"
+ },
+ "categories": [
+  "web",
+  "design"
+ ],
+ "status": "live",
+ "tags": [
+  {
+   "en": "Booking platform",
+   "ar": "منصة حجز"
+  },
+  {
+   "en": "Website",
+   "ar": "موقع"
+  },
+  {
+   "en": "Concept",
+   "ar": "مشروع تصوّري"
+  }
+ ],
+ "summary": {
+  "en": "A booking platform for hands-on workshops in Cairo: find a class by interest, date and area, see the seats left, and book and pay in under two minutes, with an instant ticket.",
+  "ar": "منصة لحجز الورش العملية في القاهرة: تلاقي ورشة حسب اهتمامك والميعاد والمنطقة، وتشوف الأماكن الفاضية، وتحجز وتدفع في أقل من دقيقتين، وتوصلك التذكرة على طول."
+ },
+ "color": "#3B5BFF",
+ "textColor": "#FFFFFF",
+ "mockup": "screen",
+ "caseStudy": {
+  "lead": {
+   "en": "Booking a workshop, as easy as booking a cinema ticket.",
+   "ar": "حجز ورشة يبقى سهل زي حجز تذكرة سينما."
+  },
+  "meta": [
+   {
+    "label": {
+     "en": "Project",
+     "ar": "المشروع"
+    },
+    "value": {
+     "en": "Concept by DEFAULT",
+     "ar": "مشروع تصوّري من DEFAULT"
+    }
+   },
+   {
+    "label": {
+     "en": "Platform",
+     "ar": "المنصة"
+    },
+    "value": {
+     "en": "Responsive website + host dashboard",
+     "ar": "موقع متجاوب + لوحة تحكم للمنظمين"
+    }
+   },
+   {
+    "label": {
+     "en": "Scope",
+     "ar": "النطاق"
+    },
+    "value": {
+     "en": "Booking website · Host dashboard · Payments",
+     "ar": "موقع الحجز · لوحة المنظم · الدفع"
+    }
+   },
+   {
+    "label": {
+     "en": "Services",
+     "ar": "الخدمات"
+    },
+    "value": {
+     "en": "Product · UX/UI · Web · Backend",
+     "ar": "المنتج · UX/UI · ويب · Backend"
+    }
+   }
+  ],
+  "overview": {
+   "en": "Warsha (Arabic for “workshop”) brings hands-on workshops in Cairo into one place, from pottery and photography to cooking, DJing and coding. Visitors discover classes by interest, date and area, see exactly what is included and how many seats are left, and book and pay online. Hosts get a dashboard to publish workshops, manage seats and get paid, instead of answering the same questions in DMs.",
+   "ar": "«ورشة» بتجمع الورش العملية في القاهرة في مكان واحد، من الفخار والتصوير للطبخ والـ DJ والبرمجة. الزائر يلاقي الورش حسب اهتمامه والميعاد والمنطقة، ويشوف بالظبط إيه اللي متضمن وكام مكان فاضل، ويحجز ويدفع أونلاين. والمنظمين عندهم لوحة تحكم ينشروا منها الورش ويديروا الأماكن ويقبضوا، بدل ما يردوا على نفس الأسئلة في الرسايل."
+  },
+  "challenge": {
+   "en": "Most workshops in Cairo are promoted on Instagram and booked through direct messages. Price, location and what is included are scattered across posts and comments; booking means a DM, a wait, a bank transfer and a screenshot as proof; nobody knows how many seats are left; refund rules are rarely written down; and you only see workshops from accounts you already follow. Our question: how might we make booking a workshop as easy as booking a cinema ticket?",
+   "ar": "أغلب الورش في القاهرة بتتعلن على إنستجرام وبتتحجز بالرسايل. السعر والمكان واللي متضمن متفرقين بين البوستات والكومنتات، والحجز معناه رسالة وانتظار وتحويل وسكرين شوت كإثبات، ومحدش عارف كام مكان فاضل، وقواعد الاسترجاع نادرًا ما بتكون مكتوبة، وأنت بتشوف بس ورش الصفحات اللي متابعها. سؤالنا كان: إزاي نخلّي حجز الورشة سهل زي حجز تذكرة سينما؟"
+  },
+  "solution": {
+   "en": "The platform has three parts. The booking website: a home page with “this weekend” and categories, an explore page with filter chips, a workshop page where every key fact sits at the top next to a sticky booking card, and a short checkout. Payments: card, mobile wallet or InstaPay, confirmed automatically, with an instant ticket on WhatsApp and email plus a calendar invite. The host dashboard: create a workshop, set dates and seats, see who is coming, and follow payouts. Gifting is one toggle inside checkout, so the ticket goes to the buyer and the friend.",
+   "ar": "المنصة 3 أجزاء. موقع الحجز: صفحة رئيسية فيها «الويك إند ده» والأقسام، وصفحة استكشاف بفلاتر سريعة، وصفحة الورشة وفيها كل المعلومات المهمة فوق جنب كارت الحجز الثابت، وخطوات دفع قصيرة. الدفع: فيزا أو محفظة أو InstaPay بتأكيد أوتوماتيك، وتذكرة على واتساب والإيميل فورًا ومعاها دعوة في الكالندر. ولوحة المنظم: يعمل الورشة ويحدد المواعيد والأماكن ويشوف مين جاي ويتابع فلوسه. والهدية مجرد اختيار جوه الدفع، فالتذكرة بتروح للي حجز وللصاحب."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Host dashboard",
+     "ar": "لوحة المنظم"
+    },
+    "text": {
+     "en": "Publish workshops, set dates and seats, see attendees and follow payouts.",
+     "ar": "نشر الورش، وتحديد المواعيد والأماكن، ومعرفة الحضور، ومتابعة الفلوس."
+    }
+   },
+   {
+    "title": {
+     "en": "Key facts at the top",
+     "ar": "المعلومات المهمة فوق"
+    },
+    "text": {
+     "en": "Date, duration, level, price, area and seats left, before any scrolling.",
+     "ar": "الميعاد والمدة والمستوى والسعر والمنطقة والأماكن الفاضية، من غير ما تنزل."
+    }
+   },
+   {
+    "title": {
+     "en": "Always one click to book",
+     "ar": "الحجز دايمًا بضغطة"
+    },
+    "text": {
+     "en": "A sticky booking card on desktop becomes a sticky bottom bar on mobile.",
+     "ar": "كارت حجز ثابت على الكمبيوتر بيتحول لشريط ثابت تحت على الموبايل."
+    }
+   },
+   {
+    "title": {
+     "en": "Real seats left",
+     "ar": "الأماكن الفاضية بجد"
+    },
+    "text": {
+     "en": "A live count stops overbooking and shows honest scarcity.",
+     "ar": "عدد مباشر بيمنع الحجز الزيادة وبيوضح الأماكن الحقيقية."
+    }
+   },
+   {
+    "title": {
+     "en": "“You’ll take home”",
+     "ar": "«هتاخد معاك»"
+    },
+    "text": {
+     "en": "Photos of what people make, because they buy the result, not the class.",
+     "ar": "صور للي الناس بتعمله، لأنهم بيشتروا النتيجة مش الحصة."
+    }
+   },
+   {
+    "title": {
+     "en": "Local payments, no screenshots",
+     "ar": "دفع محلي من غير سكرين شوت"
+    },
+    "text": {
+     "en": "Card, wallet or InstaPay, confirmed automatically with an instant ticket.",
+     "ar": "فيزا أو محفظة أو InstaPay بتأكيد أوتوماتيك وتذكرة فورية."
+    }
+   },
+   {
+    "title": {
+     "en": "Book as a gift",
+     "ar": "احجز كهدية"
+    },
+    "text": {
+     "en": "One toggle in checkout sends a ticket to the friend too.",
+     "ar": "اختيار واحد في الدفع بيبعت تذكرة للصاحب كمان."
+    }
+   },
+   {
+    "title": {
+     "en": "Plain-words policies",
+     "ar": "قواعد واضحة"
+    },
+    "text": {
+     "en": "Refund and reschedule rules sit next to the price, at the moment of paying.",
+     "ar": "قواعد الاسترجاع وتغيير الميعاد جنب السعر، وقت الدفع."
+    }
+   }
+  ],
+  "tech": [
+   "Next.js",
+   "Node.js",
+   "PostgreSQL",
+   "Paymob",
+   "WhatsApp API",
+   "Google Maps",
+   "Figma"
+  ],
+  "result": {
+   "en": "Designed end to end: product scope for the booking website and the host dashboard, booking flow, visual identity and responsive high-fidelity screens. Next: the host dashboard screens, a waitlist for full workshops, and the build.",
+   "ar": "اتصمم من أوله لآخره: نطاق المنتج لموقع الحجز ولوحة المنظم، وخطوات الحجز، والهوية البصرية، والشاشات النهائية المتجاوبة. الخطوة الجاية: شاشات لوحة المنظم، وقائمة انتظار للورش الكاملة، وبداية التنفيذ."
+  },
+  "screens": []
+ }
+}

@@ -62,8 +62,13 @@ export function WorkFilter({
 export function Gallery({ images, alt, wide, labels }: { images: string[]; alt: string; wide?: boolean; labels: { close: string; prev: string; next: string } }) {
   const [open, setOpen] = useState<number | null>(null);
   const [touchX, setTouchX] = useState<number | null>(null);
+  // Full-page website screenshots are shown at reading width and scroll; everything else fits the screen.
+  const [scroll, setScroll] = useState(false);
   const count = images.length;
-  const go = (step: number) => setOpen((i) => (i === null ? i : (i + step + count) % count));
+  const go = (step: number) => {
+    setScroll(false);
+    setOpen((i) => (i === null ? i : (i + step + count) % count));
+  };
 
   useEffect(() => {
     if (open === null) return;
@@ -87,15 +92,20 @@ export function Gallery({ images, alt, wide, labels }: { images: string[]; alt: 
     <>
       <div className={`gallery${wide ? " wide" : ""}`}>
         {images.map((src, i) => (
-          <button key={src} type="button" className="rv" onClick={() => setOpen(i)} aria-label={`${alt} — ${i + 1}`}>
+          <button key={src} type="button" className="rv" onClick={() => { setScroll(false); setOpen(i); }} aria-label={`${alt} — ${i + 1}`}>
             <img src={src} alt={`${alt} — ${i + 1}`} loading="lazy" />
           </button>
         ))}
       </div>
       {open !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(null)}>
+        <div className={`lightbox${scroll ? " scroll" : ""}`} role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(null)}>
           <img
+            key={images[open]}
             src={images[open]}
+            onLoad={(e) => {
+              const im = e.currentTarget;
+              setScroll(im.naturalWidth >= 900 && im.naturalHeight > im.naturalWidth * 1.2);
+            }}
             alt={`${alt} — ${open + 1}`}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => setTouchX(e.touches[0].clientX)}

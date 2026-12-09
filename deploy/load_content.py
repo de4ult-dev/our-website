@@ -60,6 +60,10 @@ PROJECTS = {
         "slugs": {"tazbeet"},
         "gallery": ["tz-1-home.jpg", "tz-2-price.jpg", "tz-3-technician.jpg", "tz-4-tracking.jpg", "tz-5-done.jpg"],
     },
+    "warsha.json": {
+        "slugs": {"warsha"},
+        "gallery": ["ws-1-home.jpg", "ws-2-workshop.jpg", "ws-3-checkout.jpg", "ws-4-confirmed.jpg"],
+    },
     "default-erp.json": {
         "slugs": {"erp", "default-erp"},
         "gallery": ["erp-1-dashboard.jpg", "erp-2-customers.jpg", "erp-3-products.jpg", "erp-4-purchasing.jpg", "erp-5-worker-transfers.jpg"],
