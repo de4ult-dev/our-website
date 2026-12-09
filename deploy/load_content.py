@@ -64,6 +64,10 @@ PROJECTS = {
         "slugs": {"warsha"},
         "gallery": ["ws-1-home.jpg", "ws-2-workshop.jpg", "ws-3-checkout.jpg", "ws-4-confirmed.jpg"],
     },
+    "sanad.json": {
+        "slugs": {"sanad"},
+        "gallery": ["sn-1-today.jpg", "sn-2-reminder.jpg", "sn-3-medicines.jpg", "sn-4-appointments.jpg", "sn-5-family.jpg"],
+    },
     "default-erp.json": {
         "slugs": {"erp", "default-erp"},
         "gallery": ["erp-1-dashboard.jpg", "erp-2-customers.jpg", "erp-3-products.jpg", "erp-4-purchasing.jpg", "erp-5-worker-transfers.jpg"],

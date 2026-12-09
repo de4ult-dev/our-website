@@ -1,0 +1,189 @@
+{
+ "slug": "sanad",
+ "published": true,
+ "type": "concept",
+ "name": {
+  "en": "Sanad",
+  "ar": "سند"
+ },
+ "categories": [
+  "mobile",
+  "design"
+ ],
+ "status": "live",
+ "tags": [
+  {
+   "en": "Mobile app",
+   "ar": "تطبيق موبايل"
+  },
+  {
+   "en": "Health",
+   "ar": "صحة"
+  },
+  {
+   "en": "Concept",
+   "ar": "مشروع تصوّري"
+  }
+ ],
+ "summary": {
+  "en": "An Arabic-first app that helps older adults take the right medicine at the right time, with a family member following along from anywhere. An idea we love and are developing further.",
+  "ar": "تطبيق عربي بيساعد كبار السن ياخدوا الدوا الصح في الوقت الصح، وواحد من العيلة يتابع معاهم من أي مكان. فكرة بنحبها جدًا وبنطورها."
+ },
+ "color": "#0B4F8A",
+ "textColor": "#FFFFFF",
+ "mockup": "phone",
+ "caseStudy": {
+  "lead": {
+   "en": "Taking the right medicine at the right time, as easy as answering a phone call.",
+   "ar": "إن الحاج أو الحاجة ياخدوا الدوا الصح في ميعاده، يبقى سهل زي الرد على مكالمة."
+  },
+  "meta": [
+   {
+    "label": {
+     "en": "Project",
+     "ar": "المشروع"
+    },
+    "value": {
+     "en": "Our own idea, in development",
+     "ar": "فكرة خاصة بينا، بنطورها"
+    }
+   },
+   {
+    "label": {
+     "en": "Platform",
+     "ar": "المنصة"
+    },
+    "value": {
+     "en": "iOS & Android · Arabic first",
+     "ar": "آيفون وأندرويد · عربي أولًا"
+    }
+   },
+   {
+    "label": {
+     "en": "Scope",
+     "ar": "النطاق"
+    },
+    "value": {
+     "en": "Parent app · Family app · Reminders",
+     "ar": "تطبيق الوالدين · تطبيق العيلة · التذكيرات"
+    }
+   },
+   {
+    "label": {
+     "en": "Services",
+     "ar": "الخدمات"
+    },
+    "value": {
+     "en": "Product · UX/UI · Accessibility · Mobile",
+     "ar": "المنتج · UX/UI · سهولة الاستخدام · موبايل"
+    }
+   }
+  ],
+  "overview": {
+   "en": "Sanad (Arabic for “support”) is an idea that is close to our hearts. Many parents and grandparents in Egypt take several medicines a day, and the system that keeps them on track is a paper list, a pill box and a worried son or daughter on the phone. Sanad gives the parent one simple thing at a time: at each dose, the phone rings like a call and shows a photo of the pill with two big buttons, “I took it” or “Remind me in 10 minutes”. The family does the setup in their own app and sees a calm weekly check-in instead of calling to ask.",
+   "ar": "«سند» فكرة قريبة من قلبنا. كتير من الآباء والأمهات والأجداد في مصر بياخدوا أكتر من دوا في اليوم، واللي بيمشّي الموضوع ورقة وعلبة أدوية وابن أو بنت قلقانين على التليفون. سند بيدّي الوالدين حاجة واحدة بسيطة في كل مرة: في ميعاد الدوا التليفون بيرن زي المكالمة، ويظهر صورة الحباية وزرارين كبار: «خدته» أو «فكّرني بعد ١٠ دقايق». والعيلة بتظبط كل حاجة من تطبيقها، وبتشوف متابعة أسبوعية هادية بدل ما تتصل تسأل."
+  },
+  "challenge": {
+   "en": "Different pills morning, noon and night, some before food and some after. “Did I take the morning one already?” is a daily question, so doses are missed or doubled. Boxes run out on a Friday when the pharmacy is closed, follow-up visits are written on scraps of paper, and most apps have small text, English labels and complex setup. Meanwhile adult children call several times a day, or live abroad and cannot check at all. Our question: how might we make taking the right medicine at the right time feel as easy as answering a phone call, without taking independence away?",
+   "ar": "أدوية مختلفة الصبح والضهر وبالليل، شوية قبل الأكل وشوية بعده. «أنا خدت دوا الصبح ولا لأ؟» سؤال كل يوم، فالجرعات بتتنسي أو بتتاخد مرتين. العلب بتخلص يوم الجمعة والصيدلية قافلة، ومواعيد الدكاترة مكتوبة على ورق بيضيع، وأغلب التطبيقات خطها صغير وكلامها إنجليزي وإعدادها صعب. وفي نفس الوقت الأولاد بيتصلوا كذا مرة في اليوم، أو مسافرين ومش قادرين يطمنوا خالص. سؤالنا: إزاي نخلّي أخد الدوا الصح في ميعاده سهل زي الرد على مكالمة، من غير ما ناخد من استقلالهم؟"
+  },
+  "solution": {
+   "en": "Sanad is two apps that do very different jobs. The parent’s app has only three tabs (Today, My medicines, Appointments) and one main action, in full Arabic right-to-left with everyday Egyptian words, Arabic-Indic numerals, 20 px text and 64 px buttons. The family app holds everything complicated: adding medicines with a photo of the box, setting times, appointments and refills. The family is only told after three unanswered reminders, gently (“Mama may have missed her noon pill”), and sees a weekly summary, not a live feed.",
+   "ar": "سند عبارة عن تطبيقين كل واحد ليه شغلانة. تطبيق الوالدين فيه 3 تبويبات بس (النهارده، أدويتي، مواعيدي) وحاجة واحدة أساسية يعملوها، بالعربي من اليمين للشمال، بكلام مصري بسيط، وأرقام عربية، وخط ٢٠ وزراير كبيرة. وتطبيق العيلة فيه كل الحاجات المعقدة: إضافة الأدوية بصورة العلبة، والمواعيد، والكشوفات، وطلب الأدوية. والعيلة بتتبلغ بس بعد ٣ تذكيرات من غير رد، وبهدوء («ماما ممكن تكون نسيت دوا الضهر»)، وبتشوف ملخص أسبوعي مش متابعة لحظة بلحظة."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Rings like a phone call",
+     "ar": "بيرن زي المكالمة"
+    },
+    "text": {
+     "en": "The reminder takes over the screen, a pattern everyone already knows how to answer.",
+     "ar": "التذكير بيملا الشاشة، بشكل كل الناس عارفة ترد عليه."
+    }
+   },
+   {
+    "title": {
+     "en": "Two answers only",
+     "ar": "إجابتين بس"
+    },
+    "text": {
+     "en": "“I took it” or “Remind me in 10 minutes”, with a big confirmation and a 10-second undo.",
+     "ar": "«خدته» أو «فكّرني بعد ١٠ دقايق»، مع تأكيد واضح وإمكانية التراجع ١٠ ثواني."
+    }
+   },
+   {
+    "title": {
+     "en": "A photo of the real pill",
+     "ar": "صورة الحباية الحقيقية"
+    },
+    "text": {
+     "en": "People recognise box colours and pill shapes, not names.",
+     "ar": "الناس بتعرف الدوا من لون العلبة وشكل الحباية، مش من الاسم."
+    }
+   },
+   {
+    "title": {
+     "en": "Today as a timeline",
+     "ar": "النهارده كخط زمني"
+    },
+    "text": {
+     "en": "Morning, noon and evening with done, now and later states: one glance answers “did I take it?”",
+     "ar": "الصبح والضهر وبالليل بحالات خدته ودلوقتي وبعدين: نظرة واحدة تجاوب «خدته ولا لأ؟»."
+    }
+   },
+   {
+    "title": {
+     "en": "A familiar voice",
+     "ar": "صوت مألوف"
+    },
+    "text": {
+     "en": "An optional reminder recorded in a family member’s voice.",
+     "ar": "تذكير اختياري بصوت حد من العيلة."
+    }
+   },
+   {
+    "title": {
+     "en": "Refill warning",
+     "ar": "تنبيه قبل ما الدوا يخلص"
+    },
+    "text": {
+     "en": "Five days before a box runs out, with one tap to send it to the pharmacy.",
+     "ar": "قبلها بـ ٥ أيام، مع زرار يبعت الطلب للصيدلية."
+    }
+   },
+   {
+    "title": {
+     "en": "Family app and weekly check-in",
+     "ar": "تطبيق العيلة ومتابعة أسبوعية"
+    },
+    "text": {
+     "en": "The family does all the setup and sees doses per day, not a live feed.",
+     "ar": "العيلة بتظبط كل حاجة وبتشوف الجرعات كل يوم، مش متابعة لحظة بلحظة."
+    }
+   },
+   {
+    "title": {
+     "en": "Built for ageing eyes and hands",
+     "ar": "معمول لعيون وإيدين كبار السن"
+    },
+    "text": {
+     "en": "7:1 contrast, 20 px text, 64 px buttons, no hidden gestures, nothing that times out.",
+     "ar": "تباين عالي، وخط ٢٠، وزراير ٦٤، ومن غير حركات مخفية، ومفيش حاجة بتختفي بسرعة."
+    }
+   }
+  ],
+  "tech": [
+   "React Native (Expo)",
+   "Node.js",
+   "Push notifications",
+   "Readex Pro",
+   "Figma"
+  ],
+  "result": {
+   "en": "Sanad is an idea we love and want to keep developing. The concept is designed: both apps’ scope, the reminder flow, the Arabic and accessibility rules, and the parent’s main screens. Next we want to test the family-voice reminder at home over a full week, explore a speaker or smartwatch reminder for people who don’t carry their phone, and work with neighbourhood pharmacies on one-tap refills.",
+   "ar": "سند فكرة بنحبها جدًا وعايزين نكمّل فيها. التصور اتصمم: نطاق التطبيقين، وخطوات التذكير، وقواعد العربي وسهولة الاستخدام، والشاشات الأساسية للوالدين. والخطوة الجاية إننا نجرب التذكير بصوت العيلة في البيت لمدة أسبوع، ونشوف تذكير على السماعة أو الساعة للي مش شايلين التليفون، ونشتغل مع صيدليات الحي على طلب الدوا بضغطة."
+  },
+  "screens": []
+ }
+}
