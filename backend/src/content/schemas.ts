@@ -11,8 +11,8 @@ export const projectSchema = z.object({
   name: localized(120),
   categories: z.array(z.enum(["web", "mobile", "erp", "saas", "design"])).max(5).default([]),
   status: z.enum(["live", "soon"]).default("live"),
-  /** "product" = built and owned by DEFAULT (shown as a product page, not a client case study) */
-  type: z.enum(["client", "product"]).default("client"),
+  /** "product" = built and owned by DEFAULT; "concept" = a self-initiated design study (no client) */
+  type: z.enum(["client", "product", "concept"]).default("client"),
   /** Screenshots shown on the card and in a gallery on the project page */
   gallery: z.array(img).max(24).default([]),
   tags: z.array(localized(40)).max(6).default([]),

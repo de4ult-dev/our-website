@@ -25,6 +25,7 @@ const en = {
     launchingSoon: "Launching soon",
     viewCaseStudy: "View case study",
     viewProduct: "Explore the product",
+    viewConcept: "View the concept",
     seeAllWork: "See all work",
     allServices: "All services",
     moreAboutUs: "More about us",
@@ -146,6 +147,18 @@ const en = {
       result: { eyebrow: "Result", title: "The outcome" },
     },
     gallery: { eyebrow: "Screens", title: "Screenshots" },
+  },
+  concept: {
+    back: "All work",
+    eyebrow: "Concept project",
+    sections: {
+      overview: { eyebrow: "Overview", title: "The idea" },
+      challenge: { eyebrow: "The problem", title: "Why it matters" },
+      solution: { eyebrow: "Approach", title: "How we designed it" },
+      tech: { eyebrow: "Tools", title: "Made with" },
+      result: { eyebrow: "Status", title: "Where it is now" },
+    },
+    gallery: { eyebrow: "Screens", title: "The final screens" },
   },
   product: {
     back: "All work",

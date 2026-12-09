@@ -24,6 +24,7 @@ const ar: Dict = {
     launchingSoon: "يُطلق قريبًا",
     viewCaseStudy: "اقرأ دراسة الحالة",
     viewProduct: "تعرّف على المنتج",
+    viewConcept: "شاهد المشروع",
     seeAllWork: "كل الأعمال",
     allServices: "كل الخدمات",
     moreAboutUs: "المزيد عنا",
@@ -145,6 +146,18 @@ const ar: Dict = {
       result: { eyebrow: "النتيجة", title: "ماذا حققنا" },
     },
     gallery: { eyebrow: "الشاشات", title: "لقطات من المشروع" },
+  },
+  concept: {
+    back: "كل الأعمال",
+    eyebrow: "مشروع تصوّري",
+    sections: {
+      overview: { eyebrow: "نظرة عامة", title: "الفكرة" },
+      challenge: { eyebrow: "المشكلة", title: "لماذا تهم" },
+      solution: { eyebrow: "طريقتنا", title: "كيف صممناه" },
+      tech: { eyebrow: "الأدوات", title: "الأدوات المستخدمة" },
+      result: { eyebrow: "الحالة", title: "أين وصلنا" },
+    },
+    gallery: { eyebrow: "الشاشات", title: "الشاشات النهائية" },
   },
   product: {
     back: "كل الأعمال",

@@ -54,7 +54,7 @@ export default function ProjectCard({ p, locale, t, large = false }: { p: Projec
         <h3 className={large ? "h2" : "h3"} style={{ fontSize: large ? 30 : 22 }}>{tr(p.name, locale)}</h3>
         <p className={large ? "p" : "p sm"}>{tr(p.summary, locale)}</p>
         {href ? (
-          <span className="link" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--burgundy)" }}>{p.type === "product" ? t.viewProduct : t.viewCaseStudy} <Arrow /></span>
+          <span className="link" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--burgundy)" }}>{p.type === "product" ? t.viewProduct : p.type === "concept" ? t.viewConcept : t.viewCaseStudy} <Arrow /></span>
         ) : (
           p.soonNote && <span style={{ fontWeight: 700, fontSize: 15, color: "var(--muted)" }}>{tr(p.soonNote, locale)}</span>
         )}

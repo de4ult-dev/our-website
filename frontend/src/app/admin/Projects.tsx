@@ -27,7 +27,7 @@ export type Project = {
   tags: L10n[];
   summary: L10n;
   cover?: string;
-  type: "client" | "product";
+  type: "client" | "product" | "concept";
   gallery: string[];
   color: string;
   textColor: string;
@@ -282,6 +282,7 @@ function ProjectEditor({ call, initial, onCancel, onSaved }: { call: Call; initi
             <select className="input" value={p.type} onChange={(e) => set({ type: e.target.value as Project["type"] })}>
               <option value="client">Client project (case study)</option>
               <option value="product">Our own product</option>
+              <option value="concept">Concept project (self-initiated, no client)</option>
             </select>
           </label>
           <label className="field">

@@ -56,6 +56,10 @@ PROJECTS = {
         "slugs": {"my-coach", "my-captain"},
         "gallery": ["mc-1-home.jpg", "mc-2-plan.jpg", "mc-3-day.jpg", "mc-4-exercise.jpg", "mc-5-food.jpg", "mc-6-upgrade.jpg", "mc-7-dashboard.jpg"],
     },
+    "tazbeet.json": {
+        "slugs": {"tazbeet"},
+        "gallery": ["tz-1-home.jpg", "tz-2-price.jpg", "tz-3-technician.jpg", "tz-4-tracking.jpg", "tz-5-done.jpg"],
+    },
     "default-erp.json": {
         "slugs": {"erp", "default-erp"},
         "gallery": ["erp-1-dashboard.jpg", "erp-2-customers.jpg", "erp-3-products.jpg", "erp-4-purchasing.jpg", "erp-5-worker-transfers.jpg"],

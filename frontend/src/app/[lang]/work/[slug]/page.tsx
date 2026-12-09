@@ -37,8 +37,7 @@ const screenColors = [
 
 export default async function CaseStudyPage({ params }: Props) {
   const { locale, t, p, cs } = await get(params);
-  const isProduct = p.type === "product";
-  const L = isProduct ? t.product : t.caseStudy;
+  const L = p.type === "product" ? t.product : p.type === "concept" ? t.concept : t.caseStudy;
   const gallery = (p.gallery || []).filter(Boolean);
   const name = tr(p.name, locale);
 

@@ -21,8 +21,8 @@ export type Project = {
   summary: Localized;
   /** Card picture (optional) */
   cover?: string;
-  /** "product" = our own product (product page), "client" = client work (case study) */
-  type?: "client" | "product";
+  /** "product" = our own product, "client" = client work (case study), "concept" = self-initiated design study */
+  type?: "client" | "product" | "concept";
   /** Screenshots: the first ones fill the card when there is no cover, all show in the page gallery */
   gallery?: string[];
   published?: boolean;
