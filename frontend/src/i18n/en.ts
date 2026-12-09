@@ -206,8 +206,6 @@ const en = {
     need: "What do you need?",
     needHint: "(pick all that apply)",
     needs: ["Website", "Mobile app", "UI/UX design", "ERP system", "SaaS product", "Technical support"],
-    budget: "Estimated budget",
-    budgets: ["Not sure yet", "Under EGP 20,000", "EGP 20,000 – 60,000", "EGP 60,000 – 150,000", "Over EGP 150,000"],
     details: "Project details",
     detailsPh: "Tell us about your idea, your users and your timeline",
     send: "Send message",
@@ -226,7 +224,7 @@ const en = {
     faqTitle: "Questions we often get",
     faqs: [
       { q: "How long does a project take?", a: "It depends on the scope. As a guide: a landing page takes about 1 week, a company website 2–3 weeks, an online store 4–6 weeks and a mobile app 2–4 months. After a short call we send you a clear timeline." },
-      { q: "How much does it cost?", a: "Every project is different, so we price after we understand what you need. As a guide, a company website starts from EGP 18,000 and a mobile app from EGP 60,000. You get a clear, fixed quote before any work starts." },
+      { q: "How much does it cost?", a: "Every project is different, so we price after we understand what you need. You get a clear, fixed quote before any work starts." },
       { q: "Do you offer support after launch?", a: "Yes. We offer monthly support plans for maintenance, updates and new features." },
       { q: "Do you work with clients outside Egypt?", a: "Yes. We work remotely with clients in English and Arabic." },
       { q: "Will I own the code?", a: "Yes. Once the project is delivered and paid, the code and data are yours." },

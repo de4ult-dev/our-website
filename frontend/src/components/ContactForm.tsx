@@ -23,7 +23,6 @@ export default function ContactForm({ locale, t, compact = false }: { locale: Lo
       email: String(data.get("email") || "").trim(),
       phone: String(data.get("phone") || "").trim() || undefined,
       company: String(data.get("company") || "").trim() || undefined,
-      budget: String(data.get("budget") || "").trim() || undefined,
       services: compact ? [String(data.get("need") || "").trim()].filter(Boolean) : needs,
       message: String(data.get("message") || "").trim(),
       website: String(data.get("website") || ""), // honeypot: real people leave this empty
@@ -108,14 +107,6 @@ export default function ContactForm({ locale, t, compact = false }: { locale: Lo
               ))}
             </div>
           </fieldset>
-          <label className="field">
-            {t.budget}
-            <select className="input" name="budget" defaultValue={t.budgets[0]}>
-              {t.budgets.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
-          </label>
         </>
       )}
 
