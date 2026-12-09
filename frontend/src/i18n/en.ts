@@ -146,7 +146,7 @@ const en = {
       tech: { eyebrow: "Tech", title: "Built with" },
       result: { eyebrow: "Result", title: "The outcome" },
     },
-    gallery: { eyebrow: "Screens", title: "Screenshots" },
+    gallery: { close: "Close", prev: "Previous", next: "Next", eyebrow: "Screens", title: "Screenshots" },
   },
   concept: {
     back: "All work",
@@ -155,10 +155,10 @@ const en = {
       overview: { eyebrow: "Overview", title: "The idea" },
       challenge: { eyebrow: "The problem", title: "Why it matters" },
       solution: { eyebrow: "Approach", title: "How we designed it" },
-      tech: { eyebrow: "Tools", title: "Made with" },
+      tech: { eyebrow: "Tech", title: "Planned stack" },
       result: { eyebrow: "Status", title: "Where it is now" },
     },
-    gallery: { eyebrow: "Screens", title: "The final screens" },
+    gallery: { close: "Close", prev: "Previous", next: "Next", eyebrow: "Screens", title: "The final screens" },
   },
   product: {
     back: "All work",
@@ -170,7 +170,7 @@ const en = {
       tech: { eyebrow: "Tech", title: "Built with" },
       result: { eyebrow: "Status", title: "Where it is now" },
     },
-    gallery: { eyebrow: "Screens", title: "See it in action" },
+    gallery: { close: "Close", prev: "Previous", next: "Next", eyebrow: "Screens", title: "See it in action" },
   },
   about: {
     eyebrow: "About DEFAULT",

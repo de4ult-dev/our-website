@@ -145,7 +145,7 @@ const ar: Dict = {
       tech: { eyebrow: "التقنيات", title: "التقنيات المستخدمة" },
       result: { eyebrow: "النتيجة", title: "ماذا حققنا" },
     },
-    gallery: { eyebrow: "الشاشات", title: "لقطات من المشروع" },
+    gallery: { close: "إغلاق", prev: "السابق", next: "التالي", eyebrow: "الشاشات", title: "لقطات من المشروع" },
   },
   concept: {
     back: "كل الأعمال",
@@ -154,10 +154,10 @@ const ar: Dict = {
       overview: { eyebrow: "نظرة عامة", title: "الفكرة" },
       challenge: { eyebrow: "المشكلة", title: "لماذا تهم" },
       solution: { eyebrow: "طريقتنا", title: "كيف صممناه" },
-      tech: { eyebrow: "الأدوات", title: "الأدوات المستخدمة" },
+      tech: { eyebrow: "التقنيات", title: "التقنيات المقترحة" },
       result: { eyebrow: "الحالة", title: "أين وصلنا" },
     },
-    gallery: { eyebrow: "الشاشات", title: "الشاشات النهائية" },
+    gallery: { close: "إغلاق", prev: "السابق", next: "التالي", eyebrow: "الشاشات", title: "الشاشات النهائية" },
   },
   product: {
     back: "كل الأعمال",
@@ -169,7 +169,7 @@ const ar: Dict = {
       tech: { eyebrow: "التقنيات", title: "التقنيات المستخدمة" },
       result: { eyebrow: "الحالة", title: "أين وصلنا" },
     },
-    gallery: { eyebrow: "الشاشات", title: "شاهده وهو يعمل" },
+    gallery: { close: "إغلاق", prev: "السابق", next: "التالي", eyebrow: "الشاشات", title: "شاهده وهو يعمل" },
   },
   about: {
     eyebrow: "عن DEFAULT",

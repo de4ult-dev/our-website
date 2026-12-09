@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta, Eyebrow } from "@/components/blocks";
+import { Gallery } from "@/components/interactive";
 import { tr } from "@/content/projects";
 import { getContent } from "@/lib/content";
 import { load, locales } from "@/i18n";
@@ -151,13 +152,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="eyebrow">{L.gallery.eyebrow}</p>
             <h2 className="h2 sm">{L.gallery.title}</h2>
           </div>
-          <div className={`gallery${p.mockup === "screen" ? " wide" : ""}`}>
-            {gallery.map((src, i) => (
-              <a key={src} href={src} target="_blank" rel="noopener" className="rv">
-                <img src={src} alt={`${name} — ${i + 1}`} loading="lazy" />
-              </a>
-            ))}
-          </div>
+          <Gallery images={gallery} alt={name} wide={p.mockup === "screen"} labels={L.gallery} />
         </section>
       )}
 

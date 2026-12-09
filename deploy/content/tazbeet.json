@@ -8,6 +8,7 @@
  },
  "categories": [
   "mobile",
+  "web",
   "design"
  ],
  "status": "live",
@@ -17,8 +18,8 @@
    "ar": "تطبيق موبايل"
   },
   {
-   "en": "UX/UI",
-   "ar": "UX/UI"
+   "en": "Marketplace",
+   "ar": "منصة خدمات"
   },
   {
    "en": "Concept",
@@ -26,16 +27,16 @@
   }
  ],
  "summary": {
-  "en": "A concept app for booking home technicians in Egypt: upfront capped prices, verified technicians with real before/after work, and live tracking to your door.",
-  "ar": "تصوّر لتطبيق حجز فنيين للبيت في مصر: سعر واضح بحد أقصى قبل الزيارة، وفنيين موثّقين بصور شغل حقيقية، وتتبع مباشر لحد باب البيت."
+  "en": "A home-services marketplace for Egypt: a customer app, a technician app and an admin dashboard, with upfront capped prices, verified technicians and live tracking to the door.",
+  "ar": "منصة خدمات منزلية لمصر: تطبيق للعميل، وتطبيق للفني، ولوحة تحكم للإدارة، بسعر واضح بحد أقصى، وفنيين موثّقين، وتتبع مباشر لحد باب البيت."
  },
  "color": "#5B2EE6",
  "textColor": "#FFFFFF",
  "mockup": "phone",
  "caseStudy": {
   "lead": {
-   "en": "Hiring a home technician, as predictable as ordering a ride.",
-   "ar": "حجز فني للبيت يبقى سهل وواضح زي طلب عربية."
+   "en": "A full home-services marketplace that makes hiring a technician as predictable as ordering a ride.",
+   "ar": "منصة خدمات منزلية كاملة بتخلّي حجز الفني سهل وواضح زي طلب عربية."
   },
   "meta": [
    {
@@ -44,7 +45,7 @@
      "ar": "المشروع"
     },
     "value": {
-     "en": "Self-initiated concept by DEFAULT",
+     "en": "Concept by DEFAULT",
      "ar": "مشروع تصوّري من DEFAULT"
     }
    },
@@ -54,18 +55,18 @@
      "ar": "المنصة"
     },
     "value": {
-     "en": "iOS & Android (customer app)",
-     "ar": "آيفون وأندرويد (تطبيق العميل)"
+     "en": "iOS & Android + web dashboard",
+     "ar": "آيفون وأندرويد + لوحة تحكم ويب"
     }
    },
    {
     "label": {
-     "en": "Timeline",
-     "ar": "المدة"
+     "en": "Scope",
+     "ar": "النطاق"
     },
     "value": {
-     "en": "5 weeks",
-     "ar": "5 أسابيع"
+     "en": "Customer app · Technician app · Admin dashboard",
+     "ar": "تطبيق العميل · تطبيق الفني · لوحة التحكم"
     }
    },
    {
@@ -74,24 +75,44 @@
      "ar": "الخدمات"
     },
     "value": {
-     "en": "UX research · UX · UI · Prototype",
-     "ar": "بحث UX · UX · UI · نموذج تفاعلي"
+     "en": "Product · UX/UI · Mobile · Backend",
+     "ar": "المنتج · UX/UI · موبايل · Backend"
     }
    }
   ],
   "overview": {
-   "en": "Tazbeet (Egyptian slang for “getting things sorted”) connects people with verified plumbers, electricians and other home technicians. A customer describes the problem with a photo, sees an upfront price range, picks a verified technician by rating and past work, tracks them live, and pays only the agreed amount.",
-   "ar": "«تظبيط» بيوصّل الناس بسباكين وكهربائيين وفنيين موثّقين. العميل يوصف المشكلة بصورة، ويشوف نطاق سعر واضح قبل الحجز، ويختار فني موثّق حسب تقييمه وشغله السابق، ويتابعه وهو جاي، ويدفع المبلغ المتفق عليه بس."
+   "en": "Tazbeet (Egyptian slang for “getting things sorted”) is a marketplace that connects people with verified plumbers, electricians, AC technicians and other home pros. It is three products working together: a customer app to book, track and pay; a technician app to receive jobs, send prices and get paid; and an admin dashboard to verify technicians, set price guides and follow every booking.",
+   "ar": "«تظبيط» منصة بتوصّل الناس بسباكين وكهربائيين وفنيين تكييف وغيرهم، كلهم موثّقين. المنصة عبارة عن 3 منتجات شغالين مع بعض: تطبيق للعميل يحجز ويتابع ويدفع، وتطبيق للفني يستقبل الشغل ويبعت الأسعار ويقبض، ولوحة تحكم للإدارة توثّق الفنيين وتحدد دليل الأسعار وتتابع كل حجز."
   },
   "challenge": {
    "en": "Hiring a technician in Egypt usually depends on a phone number from the building doorman or a neighbour, and the price is only discussed after the work is done. There is no price clarity, no trust signals for a stranger entering the home, no reliability on arrival times, and no accountability if the fix fails a week later. Our question: how might we make hiring a technician feel as predictable as ordering a ride?",
    "ar": "في مصر، الوصول لفني غالبًا بيكون برقم من البواب أو الجيران، والسعر بيتحدد بعد ما الشغل يخلص. مفيش وضوح في السعر، ولا أي ضمان للأمان لما شخص غريب يدخل البيت، ولا التزام بالمواعيد، ولا مسؤولية لو العطل رجع بعد أسبوع. سؤالنا كان: إزاي نخلّي حجز الفني سهل وواضح زي طلب عربية؟"
   },
   "solution": {
-   "en": "We planned research with both sides of the marketplace (customers and technicians) and a review of local apps, neighbourhood groups and ride-hailing patterns. Every design decision answers one of two fears: “Will I be overcharged?” and “Can I trust this person in my home?” The app is organised around four tabs (Home, Bookings, Messages, Profile), and every booking follows one simple flow with a single rule: the price cannot change without the customer’s approval.",
-   "ar": "خططنا للبحث مع الطرفين، العملاء والفنيين، ومراجعة التطبيقات المحلية وجروبات الجيران وأفكار تطبيقات طلب العربيات. كل قرار في التصميم بيرد على خوف من اتنين: «هل هيتنصب عليّا في السعر؟» و«أقدر أثق في الشخص ده في بيتي؟». التطبيق مقسوم لأربع تبويبات (الرئيسية والحجوزات والرسائل والحساب)، وكل حجز ماشي في خطوات بسيطة بقاعدة واحدة: السعر ميتغيرش من غير موافقة العميل."
+   "en": "Every booking follows one flow with a single rule: the price cannot change without the customer’s approval. The customer picks a service, adds a photo, sees a capped price range and chooses from three matching technicians. The technician accepts the job, shares their location on the way, and sends any extra work as a new itemised price. The backend keeps both sides in sync in real time (live tracking, chat and notifications), takes payment by card, wallet or cash, and keeps the receipt and the 30-day warranty on record. The dashboard handles technician verification (ID and skills test), price guides per service and area, disputes and payouts.",
+   "ar": "كل حجز ماشي في خطوات واحدة بقاعدة واحدة: السعر ميتغيرش من غير موافقة العميل. العميل يختار الخدمة، ويضيف صورة، ويشوف نطاق سعر بحد أقصى، ويختار من 3 فنيين مناسبين. الفني يقبل الشغل، ويشارك مكانه وهو جاي، ولو فيه شغل زيادة يبعته كسعر جديد مفصّل. السيرفر بيخلّي الطرفين متزامنين لحظة بلحظة (تتبع ومحادثة وإشعارات)، وبيستقبل الدفع بالفيزا أو المحفظة أو الكاش، وبيحفظ الإيصال وضمان الـ 30 يوم. ولوحة التحكم فيها توثيق الفنيين (الهوية واختبار المهارة)، ودليل الأسعار لكل خدمة ومنطقة، والشكاوى، ومستحقات الفنيين."
   },
   "features": [
+   {
+    "title": {
+     "en": "Technician app",
+     "ar": "تطبيق الفني"
+    },
+    "text": {
+     "en": "Job requests, a price guide per service, one-tap before/after photos and weekly payouts.",
+     "ar": "طلبات الشغل، ودليل أسعار لكل خدمة، وصور قبل وبعد بضغطة، ومستحقات كل أسبوع."
+    }
+   },
+   {
+    "title": {
+     "en": "Admin dashboard",
+     "ar": "لوحة تحكم الإدارة"
+    },
+    "text": {
+     "en": "Verify technicians, set price guides by area, follow bookings live and handle disputes.",
+     "ar": "توثيق الفنيين، وتحديد الأسعار حسب المنطقة، ومتابعة الحجوزات لايف، وحل الشكاوى."
+    }
+   },
    {
     "title": {
      "en": "Capped price before booking",
@@ -144,16 +165,6 @@
    },
    {
     "title": {
-     "en": "Photo of the problem",
-     "ar": "صورة للمشكلة"
-    },
-    "text": {
-     "en": "Lets the technician bring the right parts and gives a better estimate.",
-     "ar": "بتخلّي الفني ييجي بالقطع الصح وتدّي تقدير أدق للسعر."
-    }
-   },
-   {
-    "title": {
      "en": "30-day warranty",
      "ar": "ضمان 30 يوم"
     },
@@ -164,14 +175,17 @@
    }
   ],
   "tech": [
-   "Figma",
-   "FigJam",
-   "Design system",
-   "Interactive prototype"
+   "React Native (Expo)",
+   "Node.js",
+   "PostgreSQL",
+   "WebSockets",
+   "Google Maps",
+   "Paymob",
+   "Figma"
   ],
   "result": {
-   "en": "A complete concept: research plan, user journey, booking flow, design system and high-fidelity screens for the customer app. Next: the technician app (job requests, price guide, one-tap photo upload) and testing the price-approval flow with real customers and technicians.",
-   "ar": "تصوّر كامل: خطة البحث، ورحلة المستخدم، وخطوات الحجز، ونظام التصميم، والشاشات النهائية لتطبيق العميل. الخطوة الجاية: تطبيق الفني (طلبات الشغل، ودليل الأسعار، ورفع الصور بضغطة) واختبار خطوة الموافقة على السعر مع عملاء وفنيين حقيقيين."
+   "en": "Designed end to end: product scope for all three apps, booking flow, design system and high-fidelity screens for the customer app. Next: the technician app screens and the build, starting with the customer app and the dashboard.",
+   "ar": "اتصمم من أوله لآخره: نطاق المنتج للتطبيقات التلاتة، وخطوات الحجز، ونظام التصميم، والشاشات النهائية لتطبيق العميل. الخطوة الجاية: شاشات تطبيق الفني وبداية التنفيذ بتطبيق العميل ولوحة التحكم."
   },
   "screens": []
  }
