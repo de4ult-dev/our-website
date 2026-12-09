@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </div>
         <div className="side hero-art in d4" style={{ paddingBlock: 10 }}>
-          <div className="blob" style={{ width: 420, height: 420 }} />
+          <div className="blob lg" />
           {p.mockup === "phone" ? (
             <div style={{ position: "relative", animation: "float 6s ease-in-out infinite" }}>
               <div className={`phone${realScreens ? " real" : ""}`}>

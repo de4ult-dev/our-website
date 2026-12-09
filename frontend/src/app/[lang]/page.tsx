@@ -12,6 +12,8 @@ export default async function HomePage({ params }: PageProps) {
   const { projects, contact } = await getContent();
   const h = t.home;
   const words = [...h.rotating, h.rotating[0]];
+  const sep = locale === "ar" ? "، " : ", ";
+  const heading = `${h.titleStart} ${h.rotating[0]} ${h.titleEnd.replace(/[.。]\s*$/, "")}: ${h.rotating.slice(1).join(sep)}.`;
   // Each half of the strip repeats the words enough to be wider than any screen.
   const strip = [...h.marquee, ...h.marquee, ...h.marquee];
 
@@ -21,7 +23,10 @@ export default async function HomePage({ params }: PageProps) {
       <section className="wrap hero split">
         <div className="main stack" style={{ gap: 28 }}>
           <Eyebrow>{h.eyebrow}</Eyebrow>
-          <h1 className="hero-title in d1">
+          {/* Search engines and screen readers get one clear sentence; the rotating heading is for the eye only. */}
+          <h1 className="sr-only">{heading}</h1>
+          <div className="hero-title in d1" aria-hidden="true" role="presentation">
+            <span>
             {h.titleStart}{" "}
             <span className="rot-box">
               <span className="rot">
@@ -31,7 +36,8 @@ export default async function HomePage({ params }: PageProps) {
               </span>
             </span>
             {h.titleEnd}
-          </h1>
+            </span>
+          </div>
           <p className="lead in d2" style={{ maxWidth: 560 }}>{h.lead}</p>
           <div className="in d3" style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 8 }}>
             <a href="#contact" className="btn btn-primary">
