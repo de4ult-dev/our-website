@@ -26,10 +26,18 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const t = getDict(isLocale(lang) ? lang : "en");
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${t.meta.siteName} — ${t.home.eyebrow}`, template: `%s · ${t.meta.siteName}` },
+    title: { default: t.meta.title, template: `%s | ${t.meta.siteName}` },
     description: t.meta.description,
-    alternates: { languages: { en: "/en", ar: "/ar" } },
-    openGraph: { siteName: t.meta.siteName, type: "website", locale: lang === "ar" ? "ar_EG" : "en_US", images: ["/brand/logo.png"] },
+    applicationName: "DEFAULT",
+    formatDetection: { telephone: false },
+    openGraph: {
+      siteName: t.meta.siteName,
+      type: "website",
+      locale: lang === "ar" ? "ar_EG" : "en_US",
+      images: [{ url: `/brand/og-${lang === "ar" ? "ar" : "en"}.png`, width: 1200, height: 630, alt: "DEFAULT" }],
+    },
+    twitter: { card: "summary_large_image" },
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
   };
 }
 
@@ -41,16 +49,26 @@ function siteJsonLd(contact: ContactInfo) {
   const sameAs = [contact.linkedin, contact.facebook, contact.instagram].map(real).filter(Boolean);
   const org = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
     name: "DEFAULT",
-    alternateName: ["DEFAULT Software", "DEFAULT Egypt", "DEFAULT EG"],
+    alternateName: ["DEFAULT Software", "DEFAULT Egypt", "DEFAULT EG", "ديفولت", "ديفولت للبرمجيات"],
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo.png`,
     description: "Software development and tech solutions company in Egypt: websites, mobile apps, UI/UX, ERP systems and SaaS products.",
     email: real(contact.email),
     telephone: real(contact.phone),
-    address: real(contact.address.en) ? { "@type": "PostalAddress", streetAddress: real(contact.address.en), addressCountry: "EG" } : undefined,
+    image: `${SITE_URL}/brand/og-en.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: real(contact.address.en),
+      addressLocality: "Giza",
+      addressRegion: "Giza Governorate",
+      addressCountry: "EG",
+    },
+    areaServed: [{ "@type": "Country", name: "Egypt" }, "Middle East"],
+    knowsAbout: ["Website development", "Mobile app development", "iOS", "Android", "UI/UX design", "ERP systems", "SaaS development", "Technical support"],
+    knowsLanguage: ["ar", "en"],
     sameAs: sameAs.length ? sameAs : undefined,
   };
   const site = {

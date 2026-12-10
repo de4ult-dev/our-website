@@ -6,6 +6,7 @@ import { Gallery } from "@/components/interactive";
 import { tr } from "@/content/projects";
 import { getContent } from "@/lib/content";
 import { load, locales } from "@/i18n";
+import { breadcrumbs, jsonLd, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -27,7 +28,8 @@ async function get(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, p, cs } = await get(params);
-  return { title: tr(p.name, locale), description: tr(cs.lead, locale) };
+  const image = p.cover || p.gallery?.[0];
+  return pageMeta(locale, `/work/${p.slug}`, tr(p.name, locale), tr(cs.lead, locale), image);
 }
 
 const screenColors = [
@@ -84,6 +86,18 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            breadcrumbs([
+              { name: t.nav.home, path: `/${locale}` },
+              { name: t.nav.work, path: `/${locale}/work` },
+              { name: tr(p.name, locale), path: `/${locale}/work/${p.slug}` },
+            ]),
+          ),
+        }}
+      />
       <section className="wrap split" style={{ paddingBlock: "64px 72px", gap: 48 }}>
         <div className="main stack gap-22">
           <Link href={`/${locale}/work`} className="in" style={{ fontWeight: 700, fontSize: 15, textDecoration: "none" }}>

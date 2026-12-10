@@ -1,3 +1,4 @@
+import { pageMeta, pageTitles } from "@/lib/seo";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { PageHero, SectionHead } from "@/components/blocks";
@@ -8,8 +9,8 @@ import { tr } from "@/content/projects";
 import { getContent } from "@/lib/content";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { t } = await load(params);
-  return { title: t.nav.contact, description: t.contact.lead };
+  const { locale, t } = await load(params);
+  return pageMeta(locale, "/contact", pageTitles[locale].contact, t.contact.lead);
 }
 
 export default async function ContactPage({ params }: PageProps) {

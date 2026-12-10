@@ -1,3 +1,4 @@
+import { pageMeta, pageTitles } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta, PageHero } from "@/components/blocks";
@@ -8,8 +9,8 @@ import { getContent } from "@/lib/content";
 import { load, type PageProps } from "@/i18n";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { t } = await load(params);
-  return { title: t.nav.work, description: t.workPage.lead };
+  const { locale, t } = await load(params);
+  return pageMeta(locale, "/work", pageTitles[locale].work, t.workPage.lead);
 }
 
 export default async function WorkPage({ params }: PageProps) {

@@ -4,8 +4,9 @@
 const en = {
   meta: {
     siteName: "DEFAULT",
+    title: "DEFAULT | Software Development Company in Egypt — Websites, Apps & ERP",
     description:
-      "DEFAULT is a software development and tech solutions company in Egypt. We build websites, mobile apps, ERP systems and SaaS products.",
+      "DEFAULT is a software development company in Giza, Egypt. We design and build websites, iOS and Android apps, custom ERP systems and SaaS products for businesses in Egypt and the region.",
   },
   nav: {
     home: "Home",

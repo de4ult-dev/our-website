@@ -5,7 +5,17 @@ import { tr } from "@/content/projects";
 import { getContent } from "@/lib/content";
 import { ArrowLink, Eyebrow, SectionHead } from "@/components/blocks";
 import { Arrow, CheckRow, Icon, IconBox } from "@/components/icons";
+import type { Metadata } from "next";
 import { load, type PageProps } from "@/i18n";
+import { pageMeta } from "@/lib/seo";
+import { serviceSlugs, type ServiceKey } from "@/content/servicePages";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale, t } = await load(params);
+  const m = pageMeta(locale, "", t.meta.title, t.meta.description);
+  // The home title is complete on its own, without the "| DEFAULT" suffix.
+  return { ...m, title: { absolute: t.meta.title } };
+}
 
 export default async function HomePage({ params }: PageProps) {
   const { locale, t } = await load(params);
@@ -77,7 +87,9 @@ export default async function HomePage({ params }: PageProps) {
           {t.services.map((s) => (
             <div key={s.key} className="card rv">
               <IconBox name={s.key} />
-              <h3 className="h3">{s.name}</h3>
+              <h3 className="h3">
+                <Link href={`/${locale}/services/${serviceSlugs[s.key as ServiceKey]}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name}</Link>
+              </h3>
               <p className="p sm">{s.short}</p>
             </div>
           ))}

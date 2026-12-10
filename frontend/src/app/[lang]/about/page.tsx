@@ -1,3 +1,4 @@
+import { pageMeta, pageTitles } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Cta, Eyebrow, SectionHead } from "@/components/blocks";
 import { CheckRow } from "@/components/icons";
@@ -6,8 +7,8 @@ import { tr } from "@/content/projects";
 import { getContent } from "@/lib/content";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { t } = await load(params);
-  return { title: t.nav.about, description: t.about.lead };
+  const { locale, t } = await load(params);
+  return pageMeta(locale, "/about", pageTitles[locale].about, t.about.lead);
 }
 
 const photoColors = [
